@@ -5,5 +5,6 @@
   "Go to turn 8 of 16",
   "Parse recent sent posts from Buffer",
   "Parse recent sent posts line 1",
-  "Extract recent sent post links"
+  "Extract recent sent post links",
+  "Lint new text for today's Buffer post"
 ]
