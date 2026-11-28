@@ -1,6 +1,6 @@
 {
   "name": "antigravity-companion",
-  "version": "1.7.12",
+  "version": "1.7.13",
   "description": "Модуль глубокой русификации и виджет лимитов моделей для Google Antigravity Desktop App",
   "main": "bin/antigravity_companion.js",
   "scripts": {

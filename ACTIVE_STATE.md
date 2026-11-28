@@ -5,7 +5,7 @@
 ---
 
 ## 1. Метаданные репозитория
-- **Версия**: `v1.7.12`
+- **Версия**: `v1.7.13`
 - **Ветка**: `main`
 - **GitHub**: [https://github.com/voronin-s-dev/antigravity-companion](https://github.com/voronin-s-dev/antigravity-companion)
 - **CI/CD**: `.github/workflows/release.yml` (автотесты + автосборка ZIP при тегах `v*`)
@@ -14,7 +14,7 @@
 ---
 
 ## 2. Архитектурный базис
-- **Словарь**: `localization/dictionary_ru.json` — **16841 точных терминов**, **177 атрибутов**, **304 шаблона** (всего 17322 правил).
+- **Словарь**: `localization/dictionary_ru.json` — **18282 точных терминов**, **177 атрибутов**, **304 шаблона** (всего 18763 правил).
 - **Zero-Context Dictionary**: чтение словаря напрямую запрещено; пополнение через `localization/translations_to_merge.json` и `npm run merge`.
 - **Служба Companion**: фоновый процесс Node.js с реактивным супервизором v2.0 (постоянный WebSocket, перехват `DevToolsActivePort`, мгновенная инъекция при перезагрузке, 0% CPU в ожидании).
 - **Виджет лимитов**: встроен в сайдбар Antigravity (`#agy-limits-pill`) и разворачивается во флайаут/настройки без оверлеев. Поддержка звуковых оповещений (Web Audio / кастомные MP3), счетчик шагов сессии (`Шаг X/40`), Pre-flight Paste Guard и точный расчет ETA восстановления квот.
@@ -749,6 +749,17 @@
   2. Внедрена мульти-таргетная инъекция и фоновый контроль вторичных окон/фреймов в `localization/inject_translator.js` и `bin/antigravity_companion.js`.
   3. Расширены `localization/bundle_harvester.js`, `localization/strings_harvester.js` (с union-merge и защитой от утечки имен файлов/шагов `step-plan-item`/`shimmer-text`) и `localization/sanitize_queue.js` (фильтр SVG-путей и `.bat`/dotfiles).
   4. Переведено и слито **1111 новых терминов** (58 курированных + 1053 из бандла и Swarm-интерфейса), добавлены 7 regex-шаблонов (`Managed by the ... automation`, `Open Subagent: ...`, `Turn X of Y`, `X/Y steps`), база расширена до **17322 правил**.
+
+### Веха 87: Отказ от бинарного шима и надежный авто-перезапуск Antigravity (Attached PowerShell Auto-Heal)
+- **Инцидент и разбор AAR (Режим 2)**:
+  - Пользователь сообщил об ошибке «Не найден Antigravity_orig.exe» и низком качестве иконки 6 КБ шима после обновлений IDE.
+  - Причина: компилятор C# `System.Drawing.Icon.ExtractAssociatedIcon` вытаскивал 32×32 пикселя без HD-слоев, а автообновлятор IDE конфликтовал с переименованным `Antigravity_orig.exe`.
+  - Кроме того, дочерний процесс `spawn('powershell.exe', ..., { detached: true, windowsHide: true })` на Windows тихо завершался с кодом 0 без исполнения скрипта.
+- **Архитектурные исправления**:
+  1. *Отказ от подмены бинарника*: удален лаунчер-шим, на место возвращен оригинальный 246 МБ `Antigravity.exe` с родной иконкой.
+  2. *Надежный авто-перезапуск хоста*: в `bin/antigravity_companion.js` вынесен единый хелпер `runPowerShellScript()` (`detached: false`, захват `stderr`, `windowsHide: true`). При старте Antigravity без флага отладки (после апдейта IDE) служба тихо перезапускает окно с портом CDP через 15 секунд.
+  3. *Инварианты и тесты*: в `test/supervisor_lifecycle.test.js` внедрены запрет `detached: true` для PowerShell и живой тест реального запуска `.ps1` на Windows.
+  4. *Релиз `v1.7.13`*: версия повышена в `package.json`, обновлены `CHANGELOG.md` и тег на GitHub.
 
 ---
 
