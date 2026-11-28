@@ -78,11 +78,12 @@ try {
 
 let lastAutoHealAttempt = 0;
 let unshimmedRunningCount = 0;
+let lastCdpHttpOkAt = 0;
 
 function selfHealUnshimmedHost() {
   if (process.platform !== 'win32' || !shimManager) return;
-  // Guard: Only fire if Antigravity is actively running without an active CDP connection
-  if (!shimManager.isAntigravityRunning() || isConnected || isConnecting) {
+  // Guard: Only fire if Antigravity is actively running without an active CDP port (skip if minimized to tray with live CDP)
+  if (!shimManager.isAntigravityRunning() || isConnected || isConnecting || (Date.now() - lastCdpHttpOkAt < 30000)) {
     unshimmedRunningCount = 0;
     return;
   }
@@ -286,6 +287,7 @@ async function tryConnect() {
 
     const res = await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(1500) });
     const tabs = await res.json();
+    lastCdpHttpOkAt = Date.now();
     const page = tabs.find(t => t.type === 'page' && typeof t.url === 'string' && (t.url.includes('127.0.0.1') || t.url.includes('localhost')) && !t.url.startsWith('data:'))
       || tabs.find(t => t.type === 'page' && typeof t.url === 'string' && !t.url.startsWith('data:') && !t.url.startsWith('devtools:') && !t.url.startsWith('chrome:') && !t.url.startsWith('about:'));
 

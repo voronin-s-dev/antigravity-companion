@@ -27,6 +27,9 @@ function testSupervisorSyntax() {
   if (!code.includes('selfHealUnshimmedHost()')) {
     throw new Error('Supervisor must define and invoke selfHealUnshimmedHost() for seamless auto-updates');
   }
+  if (!code.includes('lastCdpHttpOkAt')) {
+    throw new Error('Supervisor must track lastCdpHttpOkAt so tray-minimized Antigravity with live CDP is not restarted');
+  }
   if (!code.includes('function runPowerShellScript(')) {
     throw new Error('Supervisor must define runPowerShellScript() helper for Windows PowerShell invocation');
   }
