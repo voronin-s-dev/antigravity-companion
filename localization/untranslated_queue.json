@@ -16,5 +16,6 @@
   "Automatic check for updates",
   "Models within this group: Gemini 4 Hydrogen, Gemini 3.8 Flash",
   "Models within this group: Claude Sonnet 4.6, Claude Opus 4.6, GPT-OSS 120B",
-  "Lint reply options for english.with.alla"
+  "Lint reply options for english.with.alla",
+  "Lint comment options for polina.bergmann"
 ]
