@@ -58,5 +58,6 @@
   "1.0.0-agy.0d601175",
   "Search, synthesize, and review scientific literature, clinical trials, and preprints.",
   "Tools to analyze protein sequence, structure, function, interactions, and pathways.",
-  "Tools to work with molecules, their properties, and the data associated with them."
+  "Tools to work with molecules, their properties, and the data associated with them.",
+  "Locate stale registry lines"
 ]
