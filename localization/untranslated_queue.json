@@ -61,5 +61,6 @@
   "Tools to work with molecules, their properties, and the data associated with them.",
   "Locate stale registry lines",
   "Lint thread 23",
-  "Lint thread 33"
+  "Lint thread 33",
+  "Lint both anchor threads"
 ]
