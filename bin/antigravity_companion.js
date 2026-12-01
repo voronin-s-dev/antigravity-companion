@@ -182,6 +182,23 @@ function cdpEvaluate(ws, expression) {
   });
 }
 
+function isUsageMonitorInstalled() {
+  const home = process.env.USERPROFILE || process.env.HOME || '';
+  if (!home) return false;
+  return fs.existsSync(path.join(home, '.gemini', 'config', 'plugins', 'usage-monitor', 'plugin.json'));
+}
+
+function shouldInjectLimitsWidget() {
+  try {
+    const { loadConfig } = require('../config/companion_config.js');
+    const cfg = loadConfig();
+    if (cfg?.limits?.enabled === false) return false;
+    return true;
+  } catch (e) {
+    return true;
+  }
+}
+
 async function ensureInjected() {
   if (isInjecting || !currentWs || !isConnected) return;
   isInjecting = true;
@@ -194,6 +211,8 @@ async function ensureInjected() {
 
     const state = (await cdpEvaluate(currentWs, checkExpr)) || {};
 
+    const wantWidget = shouldInjectLimitsWidget();
+
     if (!state.hasTranslator) {
       logSync('[Companion] Внедрение русификатора UI...');
       try { delete require.cache[require.resolve('../localization/inject_translator.js')]; } catch (e) {}
@@ -201,16 +220,17 @@ async function ensureInjected() {
       await freshInjectTranslator();
     }
 
-    if (!state.hasWidget) {
+    if (wantWidget && !state.hasWidget) {
       logSync('[Companion] Внедрение виджета лимитов...');
       try { delete require.cache[require.resolve('../limits_widget/inject_panel.js')]; } catch (e) {}
       const { injectWidget: freshInjectWidget } = require('../limits_widget/inject_panel.js');
       await freshInjectWidget();
     }
 
-    if (state.hasTranslator && state.hasWidget) {
+    if (state.hasTranslator && (!wantWidget || state.hasWidget)) {
       if (!lastHealthStateOk) {
-        logSync('[Companion] Компоненты активны: Русификатор [OK], Виджет лимитов [OK].');
+        const widgetStatus = wantWidget ? 'Виджет лимитов [OK]' : 'Виджет лимитов [пропущен: активен usage-monitor]';
+        logSync(`[Companion] Компоненты активны: Русификатор [OK], ${widgetStatus}.`);
         lastHealthStateOk = true;
       }
     } else {
@@ -280,9 +300,32 @@ async function tryConnect() {
   try {
     const lines = fs.readFileSync(activePortFile, 'utf8').trim().split(/\r?\n/);
     const port = lines[0].trim();
+    const expectedBrowserWsPath = (lines[1] || '').trim();
     if (!port || isNaN(port)) {
       isConnecting = false;
       return;
+    }
+
+    // Negative cache for dead/stale ports (15s TTL) to avoid repeated TCP timeouts
+    if (global.__agyStalePortCache && global.__agyStalePortCache.port === port && Date.now() - global.__agyStalePortCache.ts < 15000) {
+      isConnecting = false;
+      return;
+    }
+
+    if (expectedBrowserWsPath.startsWith('/')) {
+      try {
+        const verRes = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(1000) });
+        const ver = await verRes.json();
+        if (!ver || !ver.webSocketDebuggerUrl || !ver.webSocketDebuggerUrl.includes(expectedBrowserWsPath)) {
+          global.__agyStalePortCache = { port, ts: Date.now() };
+          isConnecting = false;
+          return;
+        }
+      } catch (e) {
+        global.__agyStalePortCache = { port, ts: Date.now() };
+        isConnecting = false;
+        return;
+      }
     }
 
     const res = await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(1500) });
