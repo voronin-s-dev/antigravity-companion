@@ -87,7 +87,6 @@
   "v1.4.4",
   "-- t/s",
   "Hot-reload companion widget",
-  "Threads Tools Analysis and Integration",
   "97.7k / 512.0k (19.1%)",
   "39.5k",
   "18.5k",
@@ -139,5 +138,6 @@
   "Modern UI",
   "Carbon (High)",
   "68.4 t/s",
-  "Desktop (0)"
+  "Desktop (0)",
+  "Threads Tools Analysis and Integration"
 ]
