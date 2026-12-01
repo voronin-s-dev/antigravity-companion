@@ -19,6 +19,7 @@
   "6.3k",
   "Re-lint fixed comment 2",
   "Lint example comment 3",
+  "Lint combo comment 3",
   "169 t/s",
   "199.1k / 512.0k (38.9%)",
   "84.6k",
@@ -102,6 +103,5 @@
   "44.5 tok/s",
   "164.1k / 87 / 116",
   "163.8k / 197 / 221",
-  "Gemini 4 Hydrogen (100%)",
-  "Lint combo comment 3"
+  "Gemini 4 Hydrogen (100%)"
 ]
