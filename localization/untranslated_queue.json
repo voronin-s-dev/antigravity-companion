@@ -22,7 +22,6 @@
   "Lint combo comment 3",
   "169 t/s",
   "59.7k / 512.0k (11.7%)",
-  "15.7k",
   "10.6k",
   "4.5k",
   "3.0k",
@@ -165,5 +164,12 @@
   "Register Windows Scheduled Task via PowerShell",
   "82.6 t/s",
   "Your plan's baseline quota will refresh on 09.12.2026, 17:38:04. Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.",
-  "Your plan's baseline quota will refresh on 09.12.2026, 17:38:04."
+  "Your plan's baseline quota will refresh on 09.12.2026, 17:38:04.",
+  "[S2] hydrogen-4-low",
+  "62.3k / 512.0k (12.2%)",
+  "15.7k",
+  "12.3k",
+  "7.5k",
+  "6.6k",
+  "5.4k"
 ]
