@@ -120,5 +120,7 @@
   "2.7k",
   "193 t/s",
   "Telegram Copywriter",
-  "I've assigned social-copywriter to draft 10 concise Telegram posts (600–1,200 characters each) balanced across all four content facets and run lint_content.py. Waiting for the draft to complete before running the QA Skeptic audit"
+  "I've assigned social-copywriter to draft 10 concise Telegram posts (600–1,200 characters each) balanced across all four content facets and run lint_content.py. Waiting for the draft to complete before running the QA Skeptic audit",
+  "QA Skeptic Auditor",
+  "social-copywriter drafted all 10 posts (885–1,085 characters each) in BATCH_10_SHORT_POSTS.md with zero anti-slop violations. Next, social-qa-skeptic is running the Phase 1 & Phase 2 audit"
 ]
