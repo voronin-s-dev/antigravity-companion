@@ -162,5 +162,6 @@
   "9.8k",
   "Generate telegram_queue.json and verify runner",
   "Register and verify Windows Task Scheduler job",
-  "Register Windows Scheduled Task via PowerShell"
+  "Register Windows Scheduled Task via PowerShell",
+  "82.6 t/s"
 ]
