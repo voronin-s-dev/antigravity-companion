@@ -160,5 +160,7 @@
   "23.2k",
   "15.5k",
   "9.8k",
-  "Generate telegram_queue.json and verify runner"
+  "Generate telegram_queue.json and verify runner",
+  "Register and verify Windows Task Scheduler job",
+  "Register Windows Scheduled Task via PowerShell"
 ]
