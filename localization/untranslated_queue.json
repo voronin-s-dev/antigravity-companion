@@ -24,10 +24,7 @@
   "59.7k / 512.0k (11.7%)",
   "15.7k",
   "10.6k",
-  "7.7k",
-  "7.3k",
   "4.5k",
-  "3.7k",
   "3.0k",
   "199.1k / 512.0k (38.9%)",
   "84.6k",
@@ -144,5 +141,11 @@
   "Creation of Telegram Posts",
   "Re-render banners 7-10 with smooth mask",
   "Re-render banners 7-10 with deeper scrim gradient",
-  "Re-render banners 7-10 with balanced scrim gradient"
+  "Re-render banners 7-10 with balanced scrim gradient",
+  "84.9k / 512.0k (16.6%)",
+  "25.7k",
+  "16.1k",
+  "7.7k",
+  "7.3k",
+  "3.7k"
 ]
