@@ -124,5 +124,10 @@
   "QA Skeptic Auditor",
   "social-copywriter drafted all 10 posts (885–1,085 characters each) in BATCH_10_SHORT_POSTS.md with zero anti-slop violations. Next, social-qa-skeptic is running the Phase 1 & Phase 2 audit",
   "Render 10 Telegram banners via Remotion",
-  "Banner Background Generator"
+  "Banner Background Generator",
+  "Close Search for existing banner style and templates",
+  "Close Find banner or cover files in workspace",
+  "Close Banner Background Generator",
+  "Message subagent, @ to mention, / for actions",
+  "image-generator"
 ]
