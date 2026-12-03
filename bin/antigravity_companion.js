@@ -80,6 +80,25 @@ let lastAutoHealAttempt = 0;
 let unshimmedRunningCount = 0;
 let lastCdpHttpOkAt = 0;
 
+function hasMainAntigravityWithoutDebugPort() {
+  if (process.platform !== 'win32') return false;
+  try {
+    const { spawnSync } = require('child_process');
+    const res = spawnSync(
+      'powershell.exe',
+      [
+        '-NoProfile',
+        '-Command',
+        "Get-CimInstance Win32_Process -Filter \"Name='Antigravity.exe'\" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -and $_.CommandLine -notlike '*--type=*' -and $_.CommandLine -notlike '*--remote-debugging-port*' } | Select-Object -First 1 -ExpandProperty ProcessId"
+      ],
+      { windowsHide: true, encoding: 'utf8', timeout: 4000 }
+    );
+    return !!(res.stdout && res.stdout.trim().match(/^\d+$/));
+  } catch (_) {
+    return false;
+  }
+}
+
 function selfHealUnshimmedHost() {
   if (process.platform !== 'win32' || !shimManager) return;
   // Guard: Only fire if Antigravity is actively running without an active CDP port (skip if minimized to tray with live CDP)
@@ -92,9 +111,15 @@ function selfHealUnshimmedHost() {
   // Wait at least 3 checks (~15 seconds) so normal shortcut launches have time to open DevToolsActivePort
   if (unshimmedRunningCount < 3) return;
 
-  // Circuit breaker: max 1 auto-restart per 10 minutes to prevent loops
+  // Verify the main Antigravity.exe process actually lacks --remote-debugging-port (prevents restarting tray/exiting processes)
+  if (!hasMainAntigravityWithoutDebugPort()) {
+    unshimmedRunningCount = 0;
+    return;
+  }
+
+  // Circuit breaker: max 1 auto-restart per 90 seconds to prevent loops
   const now = Date.now();
-  if (now - lastAutoHealAttempt < 600000) return;
+  if (now - lastAutoHealAttempt < 90000) return;
   lastAutoHealAttempt = now;
   unshimmedRunningCount = 0;
 
