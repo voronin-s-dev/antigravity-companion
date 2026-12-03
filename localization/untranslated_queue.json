@@ -20,5 +20,8 @@
   "Schedule 9 posts into native Telegram Scheduled Messages",
   "Locate agentmemory installation directory",
   "Install @agentmemory/agentmemory globally and check status",
-  "Re-run graphify detect with .graphifyignore"
+  "Re-run graphify detect with .graphifyignore",
+  "Start agentmemory local daemon server",
+  "Wire agentmemory MCP into Antigravity config",
+  "Start agentmemory daemon and check livez endpoint"
 ]
