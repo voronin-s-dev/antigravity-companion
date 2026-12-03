@@ -26,5 +26,6 @@
   "Start agentmemory daemon and check livez endpoint",
   "Seed 3 project learnings into agentmemory and verify recall",
   "Register and start AgentMemoryDaemon via Task Scheduler",
-  "Register AgentMemoryDaemon for current user and verify livez"
+  "Register AgentMemoryDaemon for current user and verify livez",
+  "Seed agentmemory learnings and verify graphify query"
 ]
