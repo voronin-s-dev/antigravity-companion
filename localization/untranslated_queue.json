@@ -18,5 +18,7 @@
   "Go to turn 13 of 17",
   "Dry-run Telegram native scheduler",
   "Schedule 9 posts into native Telegram Scheduled Messages",
-  "Locate agentmemory installation directory"
+  "Locate agentmemory installation directory",
+  "Install @agentmemory/agentmemory globally and check status",
+  "Re-run graphify detect with .graphifyignore"
 ]
