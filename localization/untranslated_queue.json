@@ -394,7 +394,6 @@
   "Server URL must be an HTTPS URL",
   "your Google AI Studio key",
   "in the same conversation",
-  "Translator Harvester Subagent",
   "Emilia",
   "emilia.subscriptions.s@gmail.com",
   "Merge Show N More pattern and reload",
@@ -492,5 +491,7 @@
   "207 t/s",
   "Context window 50% full",
   "Commit and push markdown outside-chat fix",
-  "Context window 52% full"
+  "Context window 52% full",
+  "Starting Translator Harvester Subagent",
+  "Translator Harvester Subagent"
 ]
