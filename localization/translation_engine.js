@@ -83,8 +83,6 @@
     '.monaco-list-row',
     '[data-testid="user-message-bubble"]',
     '.agy-user-bubble-frame',
-    '.leading-relaxed.select-text.break-words',
-    '.animate-markdown',
     '.markdown-alert',
     '[data-testid="menu-option-label"]',
     '[data-testid="hover-card-title"]',
@@ -183,7 +181,7 @@
       const sysOverlay = node.closest(OVERLAY_CONTAINER_SELECTORS);
       const inPrivateChat = !!node.closest(CHAT_PRIVATE_SELECTORS);
       const inConversation = !!node.closest('[data-testid="conversation-view"], [data-testid="planner-response-text"], [data-testid="user-message-bubble"], .chat-message, .user-message, .agent-message, [data-testid*="message"]');
-      if (node.closest('.prose') && inConversation) return true;
+      if (node.closest('.prose, .leading-relaxed.select-text.break-words, .animate-markdown') && inConversation) return true;
       if (node.closest('[data-testid="breadcrumb-segment"]')) {
         const bText = (node.textContent || '').trim();
         if (bText === 'Customizations' || bText === 'Кастомизация') return false;
