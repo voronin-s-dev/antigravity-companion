@@ -37,7 +37,6 @@
   "89.2k",
   "65.6k",
   "11.4k",
-  "8.7k",
   "4.0k",
   "Translator Harvester Subagent, CDP Inspector Subagent",
   "1.1s",
@@ -476,5 +475,11 @@
   "Computes how much of a measured MS/MS spectrum a list of explained fragment peaks covers, by peak count and by intensity. Use when comparing how well candidate annotations or structures explain the same spectrum. Don't use for predicting fragments, annotating peaks, or searching spectral libraries.",
   "Preprocesses (cleans and validates) a measured MS2 fragment peak list (m/z window, noise cut-off, peak-count limits, optional removal of peaks next to the precursor, merge of repeated m/z values). Use when an MS2 peak list or spectrum file must be preprocessed before formula, structure or library-search analysis. Don't use for MS1 spectra or for adduct or neutral-mass calculations.",
   "Checks whether the uv Python package manager is installed and installs it if missing. Ensures uv is on PATH. Use when another skill requires uv as a prerequisite.",
-  "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that)."
+  "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that).",
+  "245.7k / 512.0k (48%)",
+  "101.6k",
+  "77.2k",
+  "15.8k",
+  "8.9k",
+  "8.7k"
 ]
