@@ -19090,7 +19090,9 @@
     "Question waiting": "Ожидается ответ на вопрос",
     "Application Menu": "Меню приложения",
     "Take control": "Перехватить управление",
-    "Browser agents": "Браузерные агенты"
+    "Browser agents": "Браузерные агенты",
+    "Added": "Добавлено",
+    "Run your Gmail inbox. Search and summarize threads, draft replies, organize labels, and send messages with your approval.": "Управляйте входящими Gmail: ищите и резюмируйте цепочки писем, готовьте черновики ответов, наводите порядок в ярлыках и отправляйте сообщения с вашего одобрения."
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",
