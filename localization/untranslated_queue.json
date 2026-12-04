@@ -435,8 +435,6 @@
   "Draft a launch announcement in a new doc from my notes",
   "Reply to the open comments on my doc and resolve them",
   "gdocs (CLI)",
-  "207 t/s",
-  "Context window 47% full",
   "Query PubMed database for papers on using plants to clean heavy metals from soil.",
   "Interactive scientific citations diagnostics and reference auditing viewer. Renders bibliography metadata verification, claim-level fact-checking results, and manuscript PDF evidence highlights from citation audit outputs. Use when the user asks to visualise citation audit results, display fact-checking findings, review bibliography discrepancies, or inspect citation evidence in the PDF manuscript. MANDATORY final step after every citation audit or check: read and follow this skill right after completing extraction and verification (and optional claim fact-checking) to call load_audit and format the final reply.",
   "Audits scientific bibliographies and fact-checks attributed claims against cited papers. Extracts references and attributed claims from manuscripts or standalone reference lists, verifies reference metadata via CrossRef/OpenAlex and web search, and—when checkable attributed claims are present—downloads full-text PDFs of claim-grounding papers to check whether they support the claims made (skipping entailment checks for reference-only inputs). Use when auditing citation accuracy, verifying bibliography or reference-list integrity, detecting fabricated references, or fact-checking academic documents. Don't use for general literature search (use literature-search-openalex or literature-search-arxiv), generic PDF reading (use pdf-reader), or non-academic web URLs.",
@@ -489,5 +487,7 @@
   "42.4K",
   "211.7K",
   "257.9K",
-  "50% of the context window used"
+  "50% of the context window used",
+  "Context window 47% full",
+  "207 t/s"
 ]
