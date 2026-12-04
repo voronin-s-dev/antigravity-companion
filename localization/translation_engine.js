@@ -39,6 +39,7 @@
     'settings-nav-item-Appearance',
     'settings-nav-item-Notifications',
     'settings-nav-item-Models',
+    'settings-nav-item-Browser',
     'settings-nav-item-Customizations',
     'settings-nav-item-Developer',
     'settings-nav-item-Tab',
@@ -60,7 +61,6 @@
     'textarea',
     '[contenteditable="true"]',
     '[data-lexical-editor]',
-    '.prose',
     '[role="log"]',
     '#agy-limits-floating-panel',
     '.font-mono',
@@ -182,6 +182,12 @@
 
       const sysOverlay = node.closest(OVERLAY_CONTAINER_SELECTORS);
       const inPrivateChat = !!node.closest(CHAT_PRIVATE_SELECTORS);
+      const inConversation = !!node.closest('[data-testid="conversation-view"], [data-testid="planner-response-text"], [data-testid="user-message-bubble"], .chat-message, .user-message, .agent-message, [data-testid*="message"]');
+      if (node.closest('.prose') && inConversation) return true;
+      if (node.closest('[data-testid="breadcrumb-segment"]')) {
+        const bText = (node.textContent || '').trim();
+        if (bText === 'Customizations' || bText === 'Кастомизация') return false;
+      }
       if (!(sysOverlay && !inPrivateChat)) {
         if (node.matches(EXCLUDED_SELECTORS)) return true;
         if (node.closest(EXCLUDED_SELECTORS)) return true;
@@ -424,7 +430,9 @@
     }
     // 2. Исключаем приватные названия бесед в сайдбаре, имена папок проектов, блоки текста чата (.md-divider-spacing, .select-text) и одноразовые подписи шагов тулов
     if (el.closest('[data-testid="conversation-row-sidebar"], [data-testid*="conversation-title"], [data-testid*="conversation-item"], [data-testid*="thread"], [data-testid*="session"], [data-testid="lifted-context-menu-trigger"], [data-testid="planner-response-text"], [data-testid*="user-input"], [data-testid$="-step"], [data-testid="step-plan-item"], [data-testid="tool-group-collapsible"], .shimmer-text-content, .shimmer-text-mask')) return true;
-    if (el.closest('.md-divider-spacing, .select-text, .chat-message, .conversation-item, .conversation-title, .user-message, .agent-message, .prose, .markdown, .thread-item, [data-testid*="message"]')) return true;
+    if (el.closest('.md-divider-spacing, .chat-message, .conversation-item, .conversation-title, .user-message, .agent-message, .thread-item, [data-testid*="message"]')) return true;
+    const inConversation = !!el.closest('[data-testid="conversation-view"], [data-testid="planner-response-text"], [data-testid="user-message-bubble"], .chat-message, .user-message, .agent-message, [data-testid*="message"]');
+    if (el.closest('.select-text, .prose, .markdown') && (inConversation || !el.closest('.prose'))) return true;
     // 3. Исключаем карточки и заголовки проектов, имена файлов и веток пользователя, выбор проектов, хлебные крошки и проекты в настройках
     if (el.closest('[data-testid="project-header"], [data-project-card], [data-project-label], [data-project-name], [data-testid="project-selector-item"], [data-testid="project-selector-trigger"], [data-testid="breadcrumb-segment"], [data-testid*="project-name"], [data-testid*="project-title"], [data-testid*="workspace-name"], [data-testid*="workspace-title"], [data-testid*="file-tree"], [data-testid*="file-node"], [data-testid*="explorer-item"], [role="region"][aria-label="Explorer"], [role="region"][aria-label="Просмотр файлов"], .monaco-list-row, .flex.items-center.gap-2.h-7:has(button[aria-label*="name" i], button[aria-label*="имя" i], button[aria-label*="проекта" i])')) return true;
     const sNavBtn = el.closest('button[data-testid^="settings-nav-item-"]');
@@ -939,6 +947,7 @@
       }
       if (isExcluded(root)) return;
       if (root.shadowRoot) {
+        observeShadowRoot(root.shadowRoot);
         walkAndTranslate(root.shadowRoot, lang);
       }
       if (root.tagName === 'IFRAME') {
@@ -980,6 +989,7 @@
       for (let i = 0; i < shadowOrFrameHosts.length; i++) {
         const host = shadowOrFrameHosts[i];
         if (host.shadowRoot) {
+          observeShadowRoot(host.shadowRoot);
           walkAndTranslate(host.shadowRoot, lang);
         }
         if (host.tagName === 'IFRAME') {
@@ -997,6 +1007,22 @@
   let scheduledNodes = new Set();
   let rafId = null;
   let lastTooltipSyncTs = 0;
+  const observedShadowRoots = new WeakSet();
+  const OBSERVER_CONFIG = {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: TRANSLATABLE_ATTRS
+  };
+
+  function observeShadowRoot(sr) {
+    if (!sr || !window.__agyTranslatorObserver || observedShadowRoots.has(sr)) return;
+    try {
+      observedShadowRoots.add(sr);
+      window.__agyTranslatorObserver.observe(sr, OBSERVER_CONFIG);
+    } catch (e) {}
+  }
 
   function processBatch() {
     rafId = null;
@@ -1004,10 +1030,9 @@
     scheduledNodes.clear();
 
     let needsTooltipSync = false;
-    const obsRoot = document.documentElement || document.body;
 
     for (const node of nodes) {
-      if (obsRoot && obsRoot.contains(node)) {
+      if (node && node.isConnected) {
         if (node.nodeType === Node.ELEMENT_NODE &&
             ((node.hasAttribute && node.hasAttribute('data-tooltip-id')) ||
              (node.querySelector && node.querySelector('[data-tooltip-id]')))) {
@@ -1060,15 +1085,14 @@
     }
   });
 
-  observer.observe(document.documentElement || document.body, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-    attributes: true,
-    attributeFilter: TRANSLATABLE_ATTRS
-  });
+  observer.observe(document.documentElement || document.body, OBSERVER_CONFIG);
 
   window.__agyTranslatorObserver = observer;
+  try {
+    document.querySelectorAll('*').forEach((el) => {
+      if (el.shadowRoot) observeShadowRoot(el.shadowRoot);
+    });
+  } catch (e) {}
   window.__agyTranslatorActive = true;
   window.__agyTranslateText = getTranslation;
 
