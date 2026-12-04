@@ -176,16 +176,16 @@
       }
 
       if (node.matches(HARD_EXCLUDED_SELECTORS) || node.closest(HARD_EXCLUDED_SELECTORS)) return true;
+      if (node.closest('[data-testid="breadcrumb-segment"]')) {
+        const bText = (node.textContent || '').trim();
+        if (bText === 'Customizations' || bText === 'Кастомизация') return false;
+      }
       if (node.matches(IDENTITY_AND_CHAT_EXCLUDED_SELECTORS) || node.closest(IDENTITY_AND_CHAT_EXCLUDED_SELECTORS)) return true;
 
       const sysOverlay = node.closest(OVERLAY_CONTAINER_SELECTORS);
       const inPrivateChat = !!node.closest(CHAT_PRIVATE_SELECTORS);
       const inConversation = !!node.closest('[data-testid="conversation-view"], [data-testid="planner-response-text"], [data-testid="user-message-bubble"], .chat-message, .user-message, .agent-message, [data-testid*="message"]');
       if (node.closest('.prose, .leading-relaxed.select-text.break-words, .animate-markdown') && inConversation) return true;
-      if (node.closest('[data-testid="breadcrumb-segment"]')) {
-        const bText = (node.textContent || '').trim();
-        if (bText === 'Customizations' || bText === 'Кастомизация') return false;
-      }
       if (!(sysOverlay && !inPrivateChat)) {
         if (node.matches(EXCLUDED_SELECTORS)) return true;
         if (node.closest(EXCLUDED_SELECTORS)) return true;
@@ -430,7 +430,7 @@
     if (el.closest('[data-testid="conversation-row-sidebar"], [data-testid*="conversation-title"], [data-testid*="conversation-item"], [data-testid*="thread"], [data-testid*="session"], [data-testid="lifted-context-menu-trigger"], [data-testid="planner-response-text"], [data-testid*="user-input"], [data-testid$="-step"], [data-testid="step-plan-item"], [data-testid="tool-group-collapsible"], .shimmer-text-content, .shimmer-text-mask')) return true;
     if (el.closest('.md-divider-spacing, .chat-message, .conversation-item, .conversation-title, .user-message, .agent-message, .thread-item, [data-testid*="message"]')) return true;
     const inConversation = !!el.closest('[data-testid="conversation-view"], [data-testid="planner-response-text"], [data-testid="user-message-bubble"], .chat-message, .user-message, .agent-message, [data-testid*="message"]');
-    if (el.closest('.select-text, .prose, .markdown') && (inConversation || !el.closest('.prose'))) return true;
+    if (el.closest('.select-text, .prose, .markdown') && inConversation) return true;
     // 3. Исключаем карточки и заголовки проектов, имена файлов и веток пользователя, выбор проектов, хлебные крошки и проекты в настройках
     if (el.closest('[data-testid="project-header"], [data-project-card], [data-project-label], [data-project-name], [data-testid="project-selector-item"], [data-testid="project-selector-trigger"], [data-testid="breadcrumb-segment"], [data-testid*="project-name"], [data-testid*="project-title"], [data-testid*="workspace-name"], [data-testid*="workspace-title"], [data-testid*="file-tree"], [data-testid*="file-node"], [data-testid*="explorer-item"], [role="region"][aria-label="Explorer"], [role="region"][aria-label="Просмотр файлов"], .monaco-list-row, .flex.items-center.gap-2.h-7:has(button[aria-label*="name" i], button[aria-label*="имя" i], button[aria-label*="проекта" i])')) return true;
     const sNavBtn = el.closest('button[data-testid^="settings-nav-item-"]');
@@ -442,7 +442,8 @@
   function reportUntranslatedString(raw, domNode) {
     if (domNode && isPrivateContainer(domNode)) return;
     if (!raw || typeof raw !== 'string') return;
-    const str = raw.trim();
+    let str = raw.replace(/\s+/g, ' ').trim();
+    if (str.startsWith(': ')) str = str.slice(2).trim();
     if (str.length < 2 || str.length > 2000) return;
     if (/[а-яА-ЯёЁ]/.test(str)) return;
     if (!/^[A-Za-z0-9\s:_\-.,!?()'"/%\`\[\]\u2026\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2190-\u2193+&=@*#\u2318\u2325\u21E7\u2303]+$/.test(str)) return;
@@ -521,6 +522,24 @@
           const leading = /^[.,;:!?)]/.test(match) ? '' : rawText.match(/^\s*/)[0];
           const trailing = rawText.match(/\s*$/)[0];
           return leading + match + trailing;
+        }
+      }
+    }
+
+    // 1c. Whitespace-normalized & leading ": " fallback (for inline markdown after <code>)
+    if (dict.exact) {
+      const norm = trimmed.replace(/\s+/g, ' ');
+      if (norm !== trimmed && dict.exact[norm]) {
+        const match = dict.exact[norm];
+        const leading = /^[.,;:!?)]/.test(match) ? '' : rawText.match(/^\s*/)[0];
+        const trailing = rawText.match(/\s*$/)[0];
+        return leading + match + trailing;
+      }
+      if (norm.startsWith(': ')) {
+        const inner = norm.slice(2).trim();
+        if (dict.exact[inner]) {
+          const trailing = rawText.match(/\s*$/)[0];
+          return ': ' + dict.exact[inner] + trailing;
         }
       }
     }
@@ -1143,6 +1162,7 @@
       for (const pb of pBreadcrumbs) {
         const span = pb.querySelector('span.truncate') || pb.querySelector('.truncate');
         if (span && span.firstChild && span.firstChild.__agy_orig) {
+          if (span.firstChild.__agy_orig === 'Customizations') continue;
           span.firstChild.nodeValue = span.firstChild.__agy_orig;
         }
       }
