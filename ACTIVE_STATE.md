@@ -5,7 +5,7 @@
 ---
 
 ## 1. Метаданные репозитория
-- **Версия**: `v1.7.13`
+- **Версия**: `v1.7.14`
 - **Ветка**: `main`
 - **GitHub**: [https://github.com/voronin-s-dev/antigravity-companion](https://github.com/voronin-s-dev/antigravity-companion)
 - **CI/CD**: `.github/workflows/release.yml` (автотесты + автосборка ZIP при тегах `v*`)
@@ -14,7 +14,7 @@
 ---
 
 ## 2. Архитектурный базис
-- **Словарь**: `localization/dictionary_ru.json` — **18282 точных терминов**, **177 атрибутов**, **304 шаблона** (всего 18763 правил).
+- **Словарь**: `localization/dictionary_ru.json` — **19360 точных терминов**, **177 атрибутов**, **306 шаблона** (всего 19843 правил).
 - **Zero-Context Dictionary**: чтение словаря напрямую запрещено; пополнение через `localization/translations_to_merge.json` и `npm run merge`.
 - **Служба Companion**: фоновый процесс Node.js с реактивным супервизором v2.0 (постоянный WebSocket, перехват `DevToolsActivePort`, мгновенная инъекция при перезагрузке, 0% CPU в ожидании).
 - **Виджет лимитов**: встроен в сайдбар Antigravity (`#agy-limits-pill`) и разворачивается во флайаут/настройки без оверлеев. Поддержка звуковых оповещений (Web Audio / кастомные MP3), счетчик шагов сессии (`Шаг X/40`), Pre-flight Paste Guard и точный расчет ETA восстановления квот.
@@ -760,6 +760,16 @@
   2. *Надежный авто-перезапуск хоста*: в `bin/antigravity_companion.js` вынесен единый хелпер `runPowerShellScript()` (`detached: false`, захват `stderr`, `windowsHide: true`). При старте Antigravity без флага отладки (после апдейта IDE) служба тихо перезапускает окно с портом CDP через 15 секунд.
   3. *Инварианты и тесты*: в `test/supervisor_lifecycle.test.js` внедрены запрет `detached: true` для PowerShell и живой тест реального запуска `.ps1` на Windows.
   4. *Релиз `v1.7.13`*: версия повышена в `package.json`, обновлены `CHANGELOG.md` и тег на GitHub.
+
+### Веха 88: Перевод Shadow DOM плагинов, страниц README, хлебных крошек и стабильность трея (`v1.7.14`)
+- **Исправления локализации (`localization/translation_engine.js`)**:
+  1. Поддержка `MutationObserver` для открытых `shadowRoot` (`observeShadowRoot` + `node.isConnected`).
+  2. Добавлен `settings-nav-item-Browser` в `STANDARD_SETTINGS_SCREENS`, а также `Customization` / `Customizations` в `breadcrumb-segment`.
+  3. Классы `.prose`, `.leading-relaxed.select-text.break-words`, `.animate-markdown` и `.select-text` ограничены условием `inConversation`, открыв перевод и автозахват страниц плагинов; добавлена нормализация `\n` и `": "`.
+  4. Словарь расширен до **19843 правил** (добавлены шаблоны `Show {N} More` / `Show {N} Less`, переведены очереди плагинов и UI).
+- **Стабильность хоста и виджета (`bin/antigravity_companion.js`)**:
+  - Виджет лимитов всегда активен параллельно с `usage-monitor` (`limits.enabled !== false`).
+  - Добавлена проверка `hasMainAntigravityWithoutDebugPort()`, исключающая ложный авто-перезапуск IDE из трея.
 
 ---
 

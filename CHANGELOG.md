@@ -2,6 +2,23 @@
 
 Все ключевые изменения проекта **Antigravity Companion** фиксируются в данном документе.
 
+## [v1.7.14] — 2026-12-04
+
+### 🌐 Перевод плагинов, Shadow DOM, хлебных крошек и надёжность фонового режима
+* **Shadow DOM и новые разделы UI (`localization/translation_engine.js`)**:
+  * Добавлена подписка `MutationObserver` на открытые `shadowRoot` (`observeShadowRoot`) и проверка `node.isConnected` в `processBatch()`, что включило перевод динамических тултипов и элементов плагинов (в т.ч. `usage-monitor`).
+  * Раздел `settings-nav-item-Browser` добавлен в `STANDARD_SETTINGS_SCREENS` (теперь переводится как «Браузер» в левом меню настроек).
+  * В `[data-testid="breadcrumb-segment"]` разрешён перевод `Customization` / `Customizations` → «Кастомизация» без раскрытия названий проектов.
+* **Страницы описания плагинов и автозахват**:
+  * Классы `.prose`, `.leading-relaxed.select-text.break-words` и `.animate-markdown` переведены под защиту `inConversation`: внутри чатов они по-прежнему исключены, а на страницах плагинов переводятся и попадают в автозахват.
+  * В `getTranslation()` и `reportUntranslatedString()` добавлена нормализация переносов строк и ведущего двоеточия `": "` для текста после `<code>`.
+* **Стабильность фонового процесса и виджета (`bin/antigravity_companion.js`)**:
+  * Виджет лимитов теперь внедряется всегда, даже при активном `usage-monitor` (если не отключён явно через `limits.enabled: false`).
+  * Исправлен ложный авто-перезапуск IDE, свёрнутой в трей: добавлена проверка `hasMainAntigravityWithoutDebugPort()` и сокращён кулдаун до 90 с.
+* **Словарь и тесты**:
+  * База расширена до **19 360** точных терминов, **177** атрибутов и **306** шаблонов (всего **19 843** правил), включая `Show {N} More` / `Show {N} Less`.
+  * В `test/syntax_injection.test.js` добавлен регрессионный инвариант на `inConversation` для markdown-классов.
+
 ## [v1.7.13] — 2026-11-28
 
 ### 🛡️ Отказ от бинарного шима и надежный авто-перезапуск Antigravity (Attached PowerShell Auto-Heal)
