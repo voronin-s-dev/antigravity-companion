@@ -101,6 +101,19 @@ function testSkillCommandIsolationGuard() {
   if (!engineSource.includes('[data-testid="hover-card-title"]')) {
     throw new Error('Безопасность нарушена: hover-card-title отсутствует в EXCLUDED_SELECTORS translation_engine.js!');
   }
+  const excludedMatch = engineSource.match(/const EXCLUDED_SELECTORS = \[([\s\S]*?)\]\.join/);
+  if (!excludedMatch) {
+    throw new Error('Не найден блок EXCLUDED_SELECTORS в translation_engine.js!');
+  }
+  const excludedBlock = excludedMatch[1];
+  for (const cls of ["'.prose'", "'.leading-relaxed.select-text.break-words'", "'.animate-markdown'"]) {
+    if (excludedBlock.includes(cls)) {
+      throw new Error(`Регрессия: ${cls} не должен безусловно блокироваться в EXCLUDED_SELECTORS (используйте inConversation)!`);
+    }
+  }
+  if (!engineSource.includes("node.closest('.prose, .leading-relaxed.select-text.break-words, .animate-markdown') && inConversation")) {
+    throw new Error('Отсутствует защита inConversation для .prose / .animate-markdown в isExcluded()!');
+  }
 }
 
 function testStartupRetryGuard() {
