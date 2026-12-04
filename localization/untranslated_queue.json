@@ -1,8 +1,5 @@
 [
-  "Show 15 More",
   "98.8 t/s",
-  "Emilia",
-  "emilia.subscriptions.s@gmail.com",
   "Starting CDP Inspector Subagent",
   "CDP Inspector Subagent",
   "alya_salinger",
@@ -398,8 +395,10 @@
   "Server URL must be an HTTPS URL",
   "your Google AI Studio key",
   "in the same conversation",
-  "Show 16 More",
-  "Show 37 More",
   "Translator Harvester Subagent",
-  "207 t/s"
+  "207 t/s",
+  "Emilia",
+  "emilia.subscriptions.s@gmail.com",
+  "Merge Show N More pattern and reload",
+  "Context window 44% full"
 ]

@@ -20487,6 +20487,14 @@
     {
       "regex": "^(\\d+)/(\\d+) steps\\. Hide plan$",
       "replace": "Шагов: $1/$2. Скрыть план"
+    },
+    {
+      "regex": "^Show\\s+(\\d+)\\s+[Mm]ore$",
+      "replace": "Показать ещё $1"
+    },
+    {
+      "regex": "^Show\\s+(\\d+)\\s+[Ll]ess$",
+      "replace": "Свернуть ($1)"
     }
   ]
 }
