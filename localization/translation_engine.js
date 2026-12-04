@@ -178,7 +178,7 @@
       if (node.matches(HARD_EXCLUDED_SELECTORS) || node.closest(HARD_EXCLUDED_SELECTORS)) return true;
       if (node.closest('[data-testid="breadcrumb-segment"]')) {
         const bText = (node.textContent || '').trim();
-        if (bText === 'Customizations' || bText === 'Кастомизация') return false;
+        if (bText === 'Customizations' || bText === 'Customization' || bText === 'Кастомизация') return false;
       }
       if (node.matches(IDENTITY_AND_CHAT_EXCLUDED_SELECTORS) || node.closest(IDENTITY_AND_CHAT_EXCLUDED_SELECTORS)) return true;
 
@@ -1162,7 +1162,7 @@
       for (const pb of pBreadcrumbs) {
         const span = pb.querySelector('span.truncate') || pb.querySelector('.truncate');
         if (span && span.firstChild && span.firstChild.__agy_orig) {
-          if (span.firstChild.__agy_orig === 'Customizations') continue;
+          if (span.firstChild.__agy_orig === 'Customizations' || span.firstChild.__agy_orig === 'Customization') continue;
           span.firstChild.nodeValue = span.firstChild.__agy_orig;
         }
       }
