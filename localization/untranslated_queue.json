@@ -233,9 +233,7 @@
   "Context window 44% full",
   "Started Social Commenter",
   "Commit, tag, push v1.7.14, and check CI",
-  "Context window 46% full",
   "Context window 61% full",
-  "74.8 t/s",
   "314.5k / 512.0k (61.4%)",
   "120.5k",
   "113.8k",
@@ -288,5 +286,7 @@
   "48.4k",
   "17.7k",
   "8.8k",
-  "5.1k"
+  "5.1k",
+  "Context window 46% full",
+  "74.8 t/s"
 ]
