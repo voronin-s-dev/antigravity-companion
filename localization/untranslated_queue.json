@@ -218,9 +218,7 @@
   "211.7K",
   "257.9K",
   "50% of the context window used",
-  "Context window 47% full",
   "207 t/s",
-  "Context window 50% full",
   "Commit and push markdown outside-chat fix",
   "Context window 52% full",
   "Starting Translator Harvester Subagent",
@@ -298,5 +296,7 @@
   "Lint direct demand draft 2",
   "73.6 t/s",
   "Context window 19% full",
-  "Close about:blank"
+  "Close about:blank",
+  "Context window 47% full",
+  "Context window 50% full"
 ]
