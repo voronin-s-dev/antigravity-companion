@@ -331,5 +331,7 @@
   "Welcome back, Emilia. Where should we pick up?",
   "Context window 59% full",
   "Lint launch threads and bio",
-  "Count characters in Bio options"
+  "Count characters in Bio options",
+  "SSH Host…",
+  "The selected project can't be found. Pick another project from the project selector to send."
 ]
