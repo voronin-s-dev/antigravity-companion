@@ -218,7 +218,6 @@
   "211.7K",
   "257.9K",
   "50% of the context window used",
-  "207 t/s",
   "Commit and push markdown outside-chat fix",
   "Context window 52% full",
   "Starting Translator Harvester Subagent",
@@ -302,5 +301,15 @@
   "Context window 21% full",
   "Context window 64% full",
   "Context window 25% full",
-  "Context window 66% full"
+  "Context window 66% full",
+  "Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work.",
+  "Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core.",
+  "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core.",
+  "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the existing graph should answer the question before any raw file search. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools.",
+  "v1.6.1",
+  "207 t/s",
+  "0 / 256.0k",
+  "Google AI",
+  "Context window 68% full",
+  "Context window 17% full"
 ]
