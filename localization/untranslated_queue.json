@@ -209,7 +209,6 @@
   "77.2k",
   "15.8k",
   "8.9k",
-  "8.7k",
   "Merge translations, run tests, and reload",
   "% used",
   "254.1K",
@@ -234,7 +233,6 @@
   "314.5k / 512.0k (61.4%)",
   "120.5k",
   "113.8k",
-  "24.8k",
   "18.0k",
   "12.2k",
   "9.1k",
@@ -274,7 +272,6 @@
   "Starting 5 subagents",
   "Started 5 subagents",
   "Starting 6 subagents",
-  "Started 6 subagents",
   "336.5k / 512.0k (65.7%)",
   "156.3k",
   "83.0k",
@@ -325,5 +322,12 @@
   "7.8k",
   "1.4k",
   "1.0k",
-  "Click Complaint guidelines button on new_complaint"
+  "Click Complaint guidelines button on new_complaint",
+  "169.6k / 512.0k",
+  "24.8k",
+  "100.6k",
+  "1.6k",
+  "4.6k",
+  "8.7k",
+  "Started 6 subagents"
 ]
