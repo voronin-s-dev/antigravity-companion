@@ -223,7 +223,6 @@
   "Translator Harvester Subagent",
   "Context window 54% full",
   "Open plugin via CDP and inspect DOM",
-  "Context window 59% full",
   "Commit and push AAR update",
   "Context window 60% full",
   "Context window 44% full",
@@ -329,5 +328,6 @@
   "4.6k",
   "8.7k",
   "Started 6 subagents",
-  "Welcome back, Emilia. Where should we pick up?"
+  "Welcome back, Emilia. Where should we pick up?",
+  "Context window 59% full"
 ]
