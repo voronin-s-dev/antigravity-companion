@@ -90,11 +90,10 @@ async function injectWidget() {
           transform: scale(0.96) translateY(0.5px) !important;
         }
         .agy-pill-badge {
-          transition: background 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s ease !important;
+          transition: background 0.14s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s ease !important;
         }
         .agy-pill-badge:hover {
-          background: rgba(255, 255, 255, 0.09) !important;
-          border-color: rgba(255, 255, 255, 0.12) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
         }
         .agy-pill-badge:active {
           transform: scale(0.97) !important;
@@ -118,19 +117,20 @@ async function injectWidget() {
           gap: 6px !important;
           padding: 0 10px !important;
           margin-right: 8px !important;
-          border-radius: 999px !important;
+          border-radius: 8px !important;
           font-size: 11px !important;
           white-space: nowrap !important;
           flex-shrink: 0 !important;
-          background: rgba(255, 255, 255, 0.05) !important;
-          border: 1px solid rgba(255, 255, 255, 0.12) !important;
+          background: var(--background, rgba(255, 255, 255, 0.04)) !important;
+          border: none !important;
+          box-shadow: rgba(255, 255, 255, 0.067) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.3) 0px 1px 2px 0px !important;
           color: rgba(239, 239, 239, 0.9) !important;
           cursor: pointer !important;
-          transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease !important;
+          transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease !important;
         }
         #agy-sidebar-limits-btn.agy-header-capsule:hover {
-          background: rgba(255, 255, 255, 0.1) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          box-shadow: rgba(255, 255, 255, 0.09) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.4) 0px 1px 3px 0px !important;
         }
         #agy-sidebar-limits-btn.agy-header-capsule:active {
           transform: scale(0.97) !important;
@@ -397,7 +397,7 @@ async function injectWidget() {
       function getColor(fraction) {
         if (fraction < 0.10) return '#ef4444';
         if (fraction < 0.25) return '#eab308';
-        return '#22c55e';
+        return '#34d399';
       }
 
       function hexToRgb(hex) {
@@ -639,6 +639,16 @@ async function injectWidget() {
         container.style.border = st.border;
         container.style.boxShadow = st.boxShadow;
         container.style.color = st.color || '#f4f4f5';
+        const sbBtn = document.getElementById('agy-sidebar-limits-btn');
+        if (sbBtn && sbBtn.classList.contains('agy-header-capsule')) {
+          if (tint !== 'native') {
+            sbBtn.style.setProperty('background', st.bg, 'important');
+            sbBtn.style.setProperty('color', st.color || '#f4f4f5', 'important');
+          } else {
+            sbBtn.style.removeProperty('background');
+            sbBtn.style.removeProperty('color');
+          }
+        }
       }
 
       async function saveAllSettingsToDisk(cfg) {
@@ -825,7 +835,7 @@ async function injectWidget() {
       }
 
       // Official Brand SVGs
-      const GEMINI_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: middle; flex-shrink: 0;" title="Google Gemini"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="#9d7fe6"/></svg>';
+      const GEMINI_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: middle; flex-shrink: 0; opacity: 0.72;" title="Google Gemini"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="currentColor"/></svg>';
       const CLAUDE_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#D97757" style="display: inline-block; vertical-align: middle; flex-shrink: 0;" title="Claude (Anthropic)"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>';
 
       // Miniature Pill items preferences
@@ -2384,8 +2394,8 @@ async function injectWidget() {
               '</div>' +
               '<div style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 4px;">' +
                 updateBadgeHtml +
-                '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 9.5px; font-weight: 600; padding: 1.5px 5px; border-radius: 5px; background: rgba(255,255,255,0.065); border: 1px solid rgba(255,255,255,0.06); color: rgba(239,239,239,0.85); line-height: 1.2;"></span>' +
-                '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; opacity: 0.6; padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
+                '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 10px; font-weight: 500; padding: 0 2px 0 8px; border-left: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.58); line-height: 1.2;"></span>' +
+                '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; color: rgba(255,255,255,0.5); padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: color 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
               '</div>' +
             '</div>';
           } else {
@@ -2408,7 +2418,7 @@ async function injectWidget() {
                   '<div style="display: inline-flex; align-items: center; gap: 3px;">' + lastClaudePillItems.join('') + '</div>' +
                 '</div>');
               }
-              singleHtml = '<div style="display: inline-flex; align-items: center; gap: 7px;">' + parts.join('') + '</div>';
+              singleHtml = '<div style="display: inline-flex; align-items: center; gap: 7px;">' + parts.join('<span style="width: 1px; height: 12px; background: rgba(255,255,255,0.08); flex-shrink: 0;"></span>') + '</div>';
             } else if (hasGemini) {
               singleHtml = '<div style="display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0;">' +
                 '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + GEMINI_ICON_SVG + '</span>' +
@@ -2437,8 +2447,8 @@ async function injectWidget() {
               '</div>' +
               '<div style="display: flex; align-items: center; flex-shrink: 0; gap: 4px;">' +
                 updateBadgeHtml +
-                '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 9.5px; font-weight: 600; padding: 1.5px 5px; border-radius: 5px; background: rgba(255,255,255,0.065); border: 1px solid rgba(255,255,255,0.06); color: rgba(239,239,239,0.85); line-height: 1.2;"></span>' +
-                '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; opacity: 0.6; padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
+                '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 10px; font-weight: 500; padding: 0 2px 0 8px; border-left: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.58); line-height: 1.2;"></span>' +
+                '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; color: rgba(255,255,255,0.5); padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: color 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
               '</div>' +
             '</div>';
           }
@@ -2475,8 +2485,8 @@ async function injectWidget() {
 
         const gear = btn.querySelector('.agy-sidebar-gear-btn');
         if (gear) {
-          gear.addEventListener('mouseenter', () => { gear.style.opacity = '1'; gear.style.background = 'rgba(255,255,255,0.12)'; });
-          gear.addEventListener('mouseleave', () => { gear.style.opacity = '0.55'; gear.style.background = 'transparent'; });
+          gear.addEventListener('mouseenter', () => { gear.style.color = 'rgba(255,255,255,0.9)'; gear.style.background = 'rgba(255,255,255,0.08)'; });
+          gear.addEventListener('mouseleave', () => { gear.style.color = 'rgba(255,255,255,0.5)'; gear.style.background = 'transparent'; });
           gear.addEventListener('click', (e) => {
             e.stopPropagation();
             e.preventDefault();
@@ -2572,6 +2582,11 @@ async function injectWidget() {
         if (isHeaderMount) {
           btn.className = 'agy-header-capsule';
           btn.style.position = 'relative';
+          if (currentTint && currentTint !== 'native') {
+            const st = getThemeStyle(currentTint);
+            btn.style.setProperty('background', st.bg, 'important');
+            btn.style.setProperty('color', st.color || '#f4f4f5', 'important');
+          }
         } else {
           const cleanedClasses = (settingsBtn && settingsBtn.className ? settingsBtn.className : '')
             .split(/\s+/)
@@ -3129,10 +3144,12 @@ async function injectWidget() {
                 const fullMetricTitle = \`\${groupShort}: \${label}\`;
                 const resetSec = b.resetTime?.seconds || '';
 
+                const pctColor = fraction < 0.25 ? color : 'rgb(229, 229, 229)';
                 const badgeItem = \`
-                  <span class="agy-pill-badge agy-tabular-nums" role="button" tabindex="0" data-reset="\${resetSec}" data-title="\${fullMetricTitle}" style="display: inline-flex; align-items: baseline; justify-content: center; gap: 2.5px; padding: 1.5px 5.5px; min-width: 46px; border-radius: 6px; cursor: pointer; background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.06); transition: all 0.14s ease;">
-                    <b style="color: \${color}; font-weight: 600; font-size: 11.5px; letter-spacing: -0.2px; pointer-events: none;" class="agy-tabular-nums">\${pct}%</b>
-                    <span style="font-size: 9.5px; color: rgba(239, 239, 239, 0.6); font-weight: 500; pointer-events: none;">\${badgeLabel}</span>
+                  <span class="agy-pill-badge agy-tabular-nums" role="button" tabindex="0" data-reset="\${resetSec}" data-title="\${fullMetricTitle}" style="display: inline-flex; align-items: baseline; justify-content: center; gap: 3px; padding: 1.5px 4px; border-radius: 5px; cursor: pointer; background: transparent; border: none; transition: all 0.14s ease;">
+                    <span style="width: 5px; height: 5px; border-radius: 50%; background: \${color}; flex-shrink: 0; align-self: center; opacity: 0.9; pointer-events: none;"></span>
+                    <b style="color: \${pctColor}; font-weight: 600; font-size: 11.5px; letter-spacing: -0.2px; pointer-events: none;" class="agy-tabular-nums">\${pct}%</b>
+                    <span style="font-size: 9.5px; color: rgba(229, 229, 229, 0.55); font-weight: 500; pointer-events: none;">\${badgeLabel}</span>
                   </span>
                 \`;
                 if (isGemini) geminiPillItems.push(badgeItem);
