@@ -15,7 +15,6 @@
   "94.3k",
   "161.6k",
   "53.2k",
-  "Cannot revert a message that is still being sent",
   "Context window 7% full",
   "CDP Inspector",
   "Widget & Engine Engineer",
@@ -78,5 +77,6 @@
   "hide snow",
   "Context window 70% full",
   "hydrogen-4",
-  "Context window 29% full"
+  "Context window 29% full",
+  "Cannot revert a message that is still being sent"
 ]
