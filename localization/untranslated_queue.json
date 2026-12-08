@@ -48,7 +48,6 @@
   "Install Scriptivox",
   "Install Why Won't AI",
   "Install Meshy",
-  "186 t/s",
   "Help me build and test an n8n workflow.",
   "Review an n8n workflow for errors.",
   "Use when the user wants an agent, assistant, or bot in n8n, or is building, editing, testing, publishing, or debugging a first-class n8n Agent. Covers choosing an Agent vs a workflow vs the AI Agent node, the Agent MCP tools (create_agent, mutate_agent, validate_agent, call_agent, publish_agent, update_agent_integration), Agent config JSON, tools and approvals, skills, sub-agents, model routing, knowledge files, vector stores, memory and sessions, Slack / Telegram / Discord / Linear / n8n Chat channels, scheduled tasks, the Message an Agent node, and reading Agent sessions and traces. Triggers on \"build me an agent\", \"assistant\", \"chatbot\", \"Slack bot\", \"Telegram bot\", \"agent skills\", \"sub-agent\", \"knowledge base\", \"agent memory\", \"session\", \"Message an Agent\", \"publish the agent\", or any Agent tool call.",
@@ -98,5 +97,8 @@
   "Context window 40% full",
   "Context window 41% full",
   "Close New Side Question",
-  "Side Question header"
+  "Side Question header",
+  "186 t/s",
+  "Starting Instagram Carousel Inspector",
+  "Instagram Carousel Inspector"
 ]
