@@ -85,5 +85,7 @@
   "Batched code search, outlines, atomic edits and compressed checks, plus a session snapshot, in one static binary.",
   "Outline these large files and show me the relevant symbols",
   "Apply related edits across several files and run cargo check in one call",
-  "code"
+  "code",
+  "Digital-Systems-Media",
+  "Context window 32% full"
 ]
