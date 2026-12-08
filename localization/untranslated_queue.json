@@ -80,5 +80,10 @@
   "Context window 29% full",
   "Cannot revert a message that is still being sent",
   "Download and install agyfast-rs v0.1.4",
-  "Clean scratch and check agy plugin list"
+  "Clean scratch and check agy plugin list",
+  "agyfast-rs",
+  "Batched code search, outlines, atomic edits and compressed checks, plus a session snapshot, in one static binary.",
+  "Outline these large files and show me the relevant symbols",
+  "Apply related edits across several files and run cargo check in one call",
+  "code"
 ]
