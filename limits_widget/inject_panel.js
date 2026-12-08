@@ -106,6 +106,35 @@ async function injectWidget() {
         .agy-pulse-badge {
           animation: agy-pulse-subtle 1.8s infinite ease-in-out;
         }
+        #agy-sidebar-limits-btn,
+        #agy-sidebar-limits-btn * {
+          -webkit-app-region: no-drag !important;
+        }
+        #agy-sidebar-limits-btn.agy-header-capsule {
+          height: 28px !important;
+          min-height: 28px !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 6px !important;
+          padding: 0 10px !important;
+          margin-right: 8px !important;
+          border-radius: 999px !important;
+          font-size: 11px !important;
+          white-space: nowrap !important;
+          flex-shrink: 0 !important;
+          background: rgba(255, 255, 255, 0.05) !important;
+          border: 1px solid rgba(255, 255, 255, 0.12) !important;
+          color: rgba(239, 239, 239, 0.9) !important;
+          cursor: pointer !important;
+          transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease !important;
+        }
+        #agy-sidebar-limits-btn.agy-header-capsule:hover {
+          background: rgba(255, 255, 255, 0.1) !important;
+          border-color: rgba(255, 255, 255, 0.22) !important;
+        }
+        #agy-sidebar-limits-btn.agy-header-capsule:active {
+          transform: scale(0.97) !important;
+        }
       \`;
       document.head.appendChild(uxStyle);
 
@@ -132,7 +161,7 @@ async function injectWidget() {
           colorTitle: 'Оттенок и цвет',
           langTitle: 'Язык / Language',
           placementTitle: 'Режим отображения',
-          placementSidebar: 'В боковой панели',
+          placementSidebar: 'В верхней панели',
           placementFloating: 'Плавающий виджет',
           pillItemsTitle: 'Элементы в миниатюре',
           gemini5h: 'Gemini (5ч)',
@@ -233,7 +262,7 @@ async function injectWidget() {
           colorTitle: 'Tint & color',
           langTitle: 'Language',
           placementTitle: 'Display mode',
-          placementSidebar: 'In Sidebar (docked)',
+          placementSidebar: 'In Top Bar (docked)',
           placementFloating: 'Floating Widget',
           pillItemsTitle: 'Miniature items',
           gemini5h: 'Gemini (5h)',
@@ -472,8 +501,8 @@ async function injectWidget() {
         const tipRect = tooltip.getBoundingClientRect();
 
         let top = badgeRect.top - tipRect.height - 7;
-        if (top < 10) {
-          top = badgeRect.bottom + 7;
+        if (badgeRect.top < window.innerHeight / 2 || top < 10) {
+          top = badgeRect.bottom + 8;
           tooltip.style.transform = 'translateY(-2px)';
         } else {
           tooltip.style.transform = 'translateY(0px)';
@@ -593,7 +622,7 @@ async function injectWidget() {
       let currentPlacement = (diskConfig && diskConfig.placement) || localStorage.getItem('agy_limits_placement') || 'sidebar';
       let currentTint = (diskConfig && diskConfig.tint) || localStorage.getItem('agy_limits_tint') || 'native';
       let currentScale = (diskConfig && diskConfig.scale) || localStorage.getItem('agy_limits_scale') || 'normal';
-      let currentIntervalMs = (diskConfig && diskConfig.intervalMs) || parseInt(localStorage.getItem('agy_limits_interval') || '300000', 10);
+      let currentIntervalMs = (diskConfig && diskConfig.intervalMs) || parseInt(localStorage.getItem('agy_limits_interval') || '15000', 10);
       let sound5hEnabled = (diskConfig && typeof diskConfig.sound5h === 'boolean') ? diskConfig.sound5h : (localStorage.getItem('agy_sound_5h') !== 'false');
       let soundWeeklyEnabled = (diskConfig && typeof diskConfig.soundWeekly === 'boolean') ? diskConfig.soundWeekly : (localStorage.getItem('agy_sound_weekly') !== 'false');
       let sound5hCustom = (diskConfig && diskConfig.sound5hCustom) || localStorage.getItem('agy_sound_5h_custom') || null;
@@ -1148,7 +1177,7 @@ async function injectWidget() {
           <div>
             <div style="color: #a1a1aa; font-size: 9.5px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 5px;">\${t('intervalTitle')}</div>
             <div style="display: flex; gap: 3px;">
-              \${[{ ms: 60000, l: t('m1') }, { ms: 300000, l: t('m5') }, { ms: 900000, l: t('m15') }, { ms: 0, l: t('off') }].map(item => {
+              \${[{ ms: 15000, l: '15s' }, { ms: 60000, l: t('m1') }, { ms: 300000, l: t('m5') }, { ms: 900000, l: t('m15') }, { ms: 0, l: t('off') }].map(item => {
                 const isSel = d.intervalMs === item.ms;
                 return \`<button class="agy-settings-int-btn" data-ms="\${item.ms}" style="flex: 1; padding: 4px 2px; border-radius: 4px; font-size: 9.5px; cursor: pointer; background: \${isSel ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.03)'}; border: 1px solid \${isSel ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.06)'}; color: \${isSel ? '#fff' : '#85858b'}; font-weight: \${isSel ? '600' : '400'};">\${item.l}</button>\`;
               }).join('')}
@@ -1224,7 +1253,7 @@ async function injectWidget() {
           <div style="padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 4px;">
             <div style="display: flex; align-items: center; justify-content: space-between;">
               <span style="color: #a1a1aa; font-size: 9.5px; font-weight: 600; letter-spacing: 0.5px;">\${currentLang === 'ru' ? 'Управление и обновления' : 'Controls & Updates'}</span>
-              <span id="agy-settings-version-badge" style="font-size: 9px; color: #22c55e;">● \${COMPANION_VERSION}</span>
+              <span id="agy-settings-version-badge" style="font-size: 9px; color: \${window.__agyUpdateState && window.__agyUpdateState.hasAppUpdate ? '#fda4af' : '#22c55e'};">● \${COMPANION_VERSION}\${window.__agyUpdateState && window.__agyUpdateState.hasAppUpdate ? ' → v' + window.__agyUpdateState.latestVersion : ''}</span>
             </div>
             <div style="display: flex; gap: 4px;">
               <button id="agy-settings-reload-btn" class="agy-tactile-btn" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px; border-radius: 4px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); color: #d4d4d8; font-size: 9.5px; cursor: pointer;">
@@ -1236,7 +1265,7 @@ async function injectWidget() {
                 <span>\${currentLang === 'ru' ? 'Обновления' : 'Updates'}</span>
               </button>
             </div>
-            <div id="agy-settings-update-msg" style="display: none; font-size: 9.5px; padding: 2px 4px; border-radius: 3px; margin-top: 1px; text-align: center;"></div>
+            <div id="agy-settings-update-msg" style="display: \${window.__agyUpdateState && window.__agyUpdateState.hasAppUpdate ? 'block' : 'none'}; font-size: 9.5px; padding: 2px 4px; border-radius: 3px; margin-top: 1px; text-align: center; \${window.__agyUpdateState && window.__agyUpdateState.hasAppUpdate ? 'background: rgba(244, 63, 94, 0.16); color: #fda4af;' : ''}">\${window.__agyUpdateState && window.__agyUpdateState.hasAppUpdate ? (currentLang === 'ru' ? 'Доступна новая версия v' + window.__agyUpdateState.latestVersion : 'Update available: v' + window.__agyUpdateState.latestVersion) : ''}</div>
           </div>
           \` : \`
           <!-- Tab 2: Backup Manager Section -->
@@ -2301,6 +2330,11 @@ async function injectWidget() {
         const btn = document.getElementById('agy-sidebar-limits-btn');
         if (!btn) return;
 
+        const updState = window.__agyUpdateState;
+        const updateBadgeHtml = (updState && updState.hasAppUpdate && updState.latestVersion)
+          ? '<span id="agy-update-badge" role="button" tabindex="0" title="' + (currentLang === 'ru' ? 'Доступно обновление v' + updState.latestVersion + ' — нажмите, чтобы открыть настройки' : 'Update v' + updState.latestVersion + ' available — click to open settings') + '" style="display: inline-flex; align-items: center; background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 999px; font-size: 10px; font-weight: 600; padding: 1px 6px; line-height: 1.2; white-space: nowrap; flex-shrink: 0; cursor: pointer;">↓ v' + updState.latestVersion + '</span>'
+          : '';
+
         if (currentPlacement === 'floating') {
           btn.style.height = '';
           btn.style.minHeight = '';
@@ -2316,80 +2350,127 @@ async function injectWidget() {
             '</svg>' +
           '</span>' +
           '<span class="truncate text-sm agy-sidebar-text" style="flex: 1; text-align: left;">' + label + '</span>' +
+          updateBadgeHtml +
           '<span class="agy-sidebar-dot" style="width: 5px; height: 5px; border-radius: 50%; background: ' + dotColor + '; margin-right: 2px; transition: all 0.2s ease;"></span>' +
           '<span style="font-size: 10px; color: #71717a; padding: 1px 4px; border-radius: 3px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); line-height: 1;">Alt+L</span>';
-          return;
-        }
-
-        // Docked Sidebar Placement Mode
-        btn.title = currentLang === 'ru' ? 'Лимиты моделей (нажмите для подробностей)' : 'Model Limits (click for details)';
-
-        const hasGemini = lastGeminiPillItems && lastGeminiPillItems.length > 0;
-        const hasClaude = lastClaudePillItems && lastClaudePillItems.length > 0;
-        const isTwoLines = hasGemini && hasClaude;
-
-        if (isTwoLines) {
-          btn.style.height = 'auto';
-          btn.style.minHeight = '42px';
-          btn.style.padding = '4px 8px';
-
-          btn.innerHTML = '<div style="display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; gap: 6px;">' +
-            '<div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;">' +
-              '<div style="display: flex; align-items: center; gap: 6px; min-width: 0;">' +
-                '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + GEMINI_ICON_SVG + '</span>' +
-                '<div style="display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0;">' +
-                  lastGeminiPillItems.join('') +
-                '</div>' +
-              '</div>' +
-              '<div style="display: flex; align-items: center; gap: 6px; min-width: 0;">' +
-                '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + CLAUDE_ICON_SVG + '</span>' +
-                '<div style="display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0;">' +
-                  lastClaudePillItems.join('') +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 4px;">' +
-              '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 9.5px; font-weight: 600; padding: 1.5px 5px; border-radius: 5px; background: rgba(255,255,255,0.065); border: 1px solid rgba(255,255,255,0.06); color: rgba(239,239,239,0.85); line-height: 1.2;"></span>' +
-              '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; opacity: 0.6; padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
-            '</div>' +
-          '</div>';
         } else {
-          btn.style.height = '';
-          btn.style.minHeight = '';
-          btn.style.padding = '';
+          // Docked Sidebar Placement Mode
+          btn.title = currentLang === 'ru' ? 'Лимиты моделей (нажмите для подробностей)' : 'Model Limits (click for details)';
 
-          let singleHtml = '';
-          if (hasGemini) {
-            singleHtml = '<div style="display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0;">' +
-              '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + GEMINI_ICON_SVG + '</span>' +
-              '<div style="display: inline-flex; align-items: center; gap: 3px;">' +
-                lastGeminiPillItems.join('') +
+          const hasGemini = lastGeminiPillItems && lastGeminiPillItems.length > 0;
+          const hasClaude = lastClaudePillItems && lastClaudePillItems.length > 0;
+          const isHeaderCapsule = btn.classList.contains('agy-header-capsule');
+          const isTwoLines = !isHeaderCapsule && hasGemini && hasClaude;
+
+          if (isTwoLines) {
+            btn.style.height = 'auto';
+            btn.style.minHeight = '42px';
+            btn.style.padding = '4px 8px';
+
+            btn.innerHTML = '<div style="display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; gap: 6px;">' +
+              '<div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0;">' +
+                '<div style="display: flex; align-items: center; gap: 6px; min-width: 0;">' +
+                  '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + GEMINI_ICON_SVG + '</span>' +
+                  '<div style="display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0;">' +
+                    lastGeminiPillItems.join('') +
+                  '</div>' +
+                '</div>' +
+                '<div style="display: flex; align-items: center; gap: 6px; min-width: 0;">' +
+                  '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + CLAUDE_ICON_SVG + '</span>' +
+                  '<div style="display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0;">' +
+                    lastClaudePillItems.join('') +
+                  '</div>' +
+                '</div>' +
               '</div>' +
-            '</div>';
-          } else if (hasClaude) {
-            singleHtml = '<div style="display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0;">' +
-              '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + CLAUDE_ICON_SVG + '</span>' +
-              '<div style="display: inline-flex; align-items: center; gap: 3px;">' +
-                lastClaudePillItems.join('') +
+              '<div style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 4px;">' +
+                updateBadgeHtml +
+                '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 9.5px; font-weight: 600; padding: 1.5px 5px; border-radius: 5px; background: rgba(255,255,255,0.065); border: 1px solid rgba(255,255,255,0.06); color: rgba(239,239,239,0.85); line-height: 1.2;"></span>' +
+                '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; opacity: 0.6; padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
               '</div>' +
             '</div>';
           } else {
-            const statusLabel = !hasLoadedQuota ? t('serviceConnecting') : t('title');
-            singleHtml = '<span style="font-size: 11px; color: #71717a; display: inline-flex; align-items: center; gap: 5px;">' +
-              (!hasLoadedQuota ? '<span class="agy-pulse-badge" style="display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #eab308;"></span>' : '') +
-              statusLabel +
-            '</span>';
-          }
+            btn.style.height = '';
+            btn.style.minHeight = '';
+            btn.style.padding = '';
 
-          btn.innerHTML = '<div style="display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; gap: 6px;">' +
-            '<div class="agy-sidebar-metrics-area" style="display: flex; align-items: center; min-width: 0; overflow: hidden; flex: 1;">' +
-              singleHtml +
-            '</div>' +
-            '<div style="display: flex; align-items: center; flex-shrink: 0; gap: 4px;">' +
-              '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 9.5px; font-weight: 600; padding: 1.5px 5px; border-radius: 5px; background: rgba(255,255,255,0.065); border: 1px solid rgba(255,255,255,0.06); color: rgba(239,239,239,0.85); line-height: 1.2;"></span>' +
-              '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; opacity: 0.6; padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
-            '</div>' +
-          '</div>';
+            let singleHtml = '';
+            if (isHeaderCapsule && (hasGemini || hasClaude)) {
+              const parts = [];
+              if (hasGemini) {
+                parts.push('<div style="display: inline-flex; align-items: center; gap: 4px;">' +
+                  '<span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; flex-shrink: 0;">' + GEMINI_ICON_SVG + '</span>' +
+                  '<div style="display: inline-flex; align-items: center; gap: 3px;">' + lastGeminiPillItems.join('') + '</div>' +
+                '</div>');
+              }
+              if (hasClaude) {
+                parts.push('<div style="display: inline-flex; align-items: center; gap: 4px;">' +
+                  '<span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; flex-shrink: 0;">' + CLAUDE_ICON_SVG + '</span>' +
+                  '<div style="display: inline-flex; align-items: center; gap: 3px;">' + lastClaudePillItems.join('') + '</div>' +
+                '</div>');
+              }
+              singleHtml = '<div style="display: inline-flex; align-items: center; gap: 7px;">' + parts.join('') + '</div>';
+            } else if (hasGemini) {
+              singleHtml = '<div style="display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0;">' +
+                '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + GEMINI_ICON_SVG + '</span>' +
+                '<div style="display: inline-flex; align-items: center; gap: 3px;">' +
+                  lastGeminiPillItems.join('') +
+                '</div>' +
+              '</div>';
+            } else if (hasClaude) {
+              singleHtml = '<div style="display: inline-flex; align-items: center; gap: 6px; flex: 1; min-width: 0;">' +
+                '<span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0;">' + CLAUDE_ICON_SVG + '</span>' +
+                '<div style="display: inline-flex; align-items: center; gap: 3px;">' +
+                  lastClaudePillItems.join('') +
+                '</div>' +
+              '</div>';
+            } else {
+              const statusLabel = !hasLoadedQuota ? t('serviceConnecting') : t('title');
+              singleHtml = '<span style="font-size: 11px; color: #71717a; display: inline-flex; align-items: center; gap: 5px;">' +
+                (!hasLoadedQuota ? '<span class="agy-pulse-badge" style="display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #eab308;"></span>' : '') +
+                statusLabel +
+              '</span>';
+            }
+
+            btn.innerHTML = '<div style="display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; gap: 6px;">' +
+              '<div class="agy-sidebar-metrics-area" style="display: flex; align-items: center; min-width: 0; overflow: hidden; flex: 1;">' +
+                singleHtml +
+              '</div>' +
+              '<div style="display: flex; align-items: center; flex-shrink: 0; gap: 4px;">' +
+                updateBadgeHtml +
+                '<span class="agy-sidebar-steps agy-tabular-nums" style="font-size: 9.5px; font-weight: 600; padding: 1.5px 5px; border-radius: 5px; background: rgba(255,255,255,0.065); border: 1px solid rgba(255,255,255,0.06); color: rgba(239,239,239,0.85); line-height: 1.2;"></span>' +
+                '<span class="agy-sidebar-gear-btn agy-tactile-btn" title="' + (t('settingsModalTitle') || 'Настройки') + '" style="cursor: pointer; opacity: 0.6; padding: 2px 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.15s, background 0.15s;">' + GEAR_ICON_SVG + '</span>' +
+              '</div>' +
+            '</div>';
+          }
+        }
+
+        const updBadge = btn.querySelector('#agy-update-badge');
+        if (updBadge) {
+          const openUpdateSettings = (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            try { localStorage.setItem('agy_settings_active_tab', 'limits'); } catch (err) {}
+            if (currentPlacement === 'sidebar') {
+              isCollapsed = false;
+              applyCollapseState();
+            } else if (!isVisible) {
+              toggleLimitsWidget();
+            }
+            if (!isSettingsOpen) {
+              openSettings();
+            }
+            setTimeout(() => {
+              const sp = document.getElementById('agy-panel-settings');
+              const target = sp && (sp.querySelector('#agy-settings-check-update-btn') || sp.querySelector('#agy-settings-version-badge'));
+              if (target && typeof target.scrollIntoView === 'function') {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            }, 60);
+          };
+          updBadge.addEventListener('click', openUpdateSettings);
+          updBadge.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') openUpdateSettings(e);
+          });
         }
 
         const gear = btn.querySelector('.agy-sidebar-gear-btn');
@@ -2455,19 +2536,54 @@ async function injectWidget() {
       }
 
       function ensureSidebarButton() {
+        const capsule = document.getElementById('ag-usage-monitor-capsule');
+        const rightHeader = document.querySelector('div.agy-layout-vars.flex.items-center.justify-end.shrink-0');
         const settingsBtn = document.querySelector('[data-testid="settings-button"]');
-        if (!settingsBtn || !settingsBtn.parentElement) return;
+
+        let targetParent = null;
+        let anchorNode = null;
+        let isHeaderMount = false;
+
+        if (capsule && capsule.parentElement) {
+          targetParent = capsule.parentElement;
+          anchorNode = capsule;
+          isHeaderMount = true;
+        } else if (rightHeader) {
+          targetParent = rightHeader;
+          anchorNode = rightHeader.querySelector('div.flex.items-center.gap-1') || rightHeader.firstElementChild;
+          isHeaderMount = true;
+        } else if (settingsBtn && settingsBtn.parentElement) {
+          targetParent = settingsBtn.parentElement;
+          anchorNode = settingsBtn;
+        }
+
+        if (!targetParent) return;
 
         let btn = document.getElementById('agy-sidebar-limits-btn');
-        if (btn && btn.parentElement === settingsBtn.parentElement) {
+        if (btn && btn.parentElement === targetParent &&
+            btn.classList.contains('agy-header-capsule') === isHeaderMount &&
+            (!anchorNode || btn.nextElementSibling === anchorNode)) {
           return;
         }
         if (btn) btn.remove();
 
         btn = document.createElement('button');
         btn.id = 'agy-sidebar-limits-btn';
-        btn.className = settingsBtn.className;
-        btn.style.position = 'relative';
+        if (isHeaderMount) {
+          btn.className = 'agy-header-capsule';
+          btn.style.position = 'relative';
+        } else {
+          const cleanedClasses = (settingsBtn && settingsBtn.className ? settingsBtn.className : '')
+            .split(/\s+/)
+            .filter(c => c && c !== 'flex-grow' && c !== 'grow' && c !== 'w-full')
+            .join(' ');
+          btn.className = (cleanedClasses ? cleanedClasses + ' ' : '') + 'shrink-0';
+          btn.style.position = 'relative';
+          btn.style.width = 'auto';
+          btn.style.minWidth = '0';
+          btn.style.paddingLeft = '8px';
+          btn.style.paddingRight = '8px';
+        }
 
         btn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -2490,7 +2606,7 @@ async function injectWidget() {
           }
         });
 
-        settingsBtn.parentElement.insertBefore(btn, settingsBtn);
+        targetParent.insertBefore(btn, anchorNode || null);
         renderSidebarButtonContent();
       }
 
@@ -2762,34 +2878,45 @@ async function injectWidget() {
         if (currentPlacement === 'sidebar') {
           pillSummary.style.display = 'none';
 
-          if (isSettingsOpen) {
+          if (isSettingsOpen || (!isCollapsed && isVisible)) {
             header.style.display = 'flex';
-            content.style.display = 'none';
-            settingsPanel.style.display = 'flex';
+            content.style.display = isSettingsOpen ? 'none' : 'block';
+            settingsPanel.style.display = isSettingsOpen ? 'flex' : 'none';
+            const panelWidth = isSettingsOpen ? 285 : 270;
             container.style.position = 'fixed';
-            container.style.left = '12px';
-            container.style.bottom = '52px';
-            container.style.top = 'auto';
-            container.style.right = 'auto';
             container.style.zIndex = '10000001';
-            container.style.width = '285px';
+            container.style.width = panelWidth + 'px';
             container.style.padding = '10px 12px';
             container.style.display = 'block';
             container.style.cursor = 'default';
-          } else if (!isCollapsed && isVisible) {
-            header.style.display = 'flex';
-            content.style.display = 'block';
-            settingsPanel.style.display = 'none';
-            container.style.position = 'fixed';
-            container.style.left = '12px';
-            container.style.bottom = '52px';
-            container.style.top = 'auto';
-            container.style.right = 'auto';
-            container.style.zIndex = '10000001';
-            container.style.width = '270px';
-            container.style.padding = '10px 12px';
-            container.style.display = 'block';
-            container.style.cursor = 'default';
+
+            const sbBtn = document.getElementById('agy-sidebar-limits-btn');
+            if (sbBtn) {
+              const rect = sbBtn.getBoundingClientRect();
+              const winW = window.innerWidth;
+              const winH = window.innerHeight;
+              if (rect.top < winH / 2) {
+                container.style.top = Math.max(8, Math.round(rect.bottom + 8)) + 'px';
+                container.style.bottom = 'auto';
+              } else {
+                container.style.bottom = Math.max(8, Math.round(winH - rect.top + 8)) + 'px';
+                container.style.top = 'auto';
+              }
+              if (rect.left > winW / 2) {
+                const rightDist = Math.max(8, Math.min(winW - panelWidth - 8, Math.round(winW - rect.right)));
+                container.style.right = rightDist + 'px';
+                container.style.left = 'auto';
+              } else {
+                const leftDist = Math.max(8, Math.min(winW - panelWidth - 8, Math.round(rect.left)));
+                container.style.left = leftDist + 'px';
+                container.style.right = 'auto';
+              }
+            } else {
+              container.style.left = '12px';
+              container.style.bottom = '52px';
+              container.style.top = 'auto';
+              container.style.right = 'auto';
+            }
           } else {
             container.style.display = 'none';
           }
@@ -2871,6 +2998,8 @@ async function injectWidget() {
 
       function setupInterval(ms) {
         if (window.__agyLimitsInterval) clearInterval(window.__agyLimitsInterval);
+        if (window.__agyUpdateCheckTimeout) clearTimeout(window.__agyUpdateCheckTimeout);
+        if (window.__agyUpdateCheckInterval) clearInterval(window.__agyUpdateCheckInterval);
         if (ms > 0) {
           window.__agyLimitsInterval = setInterval(() => updateLimits(false), ms);
         }
@@ -3371,9 +3500,55 @@ async function injectWidget() {
       }
       window.addEventListener('focus', handleWindowFocus);
 
+      async function checkCompanionUpdateBackground() {
+        try {
+          const res = await fetch('http://127.0.0.1:9229/api/check-update', {
+            method: 'POST',
+            signal: AbortSignal.timeout(8000)
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          const hasAppUpdate = !!(data && !data.locked && data.hasAppUpdate && data.remoteVersion);
+          window.__agyLatestVersion = hasAppUpdate ? data.remoteVersion : null;
+          window.__agyUpdateState = {
+            hasAppUpdate: hasAppUpdate,
+            latestVersion: (data && data.remoteVersion) || null,
+            hasDictUpdate: !!(data && !data.locked && data.hasDictUpdate),
+            remoteTerms: (data && data.remoteTerms) || null,
+            locked: !!(data && data.locked)
+          };
+          renderSidebarButtonContent();
+          if (isSettingsOpen) {
+            const sp = document.getElementById('agy-panel-settings');
+            if (sp) {
+              const vBadge = sp.querySelector('#agy-settings-version-badge');
+              const uMsg = sp.querySelector('#agy-settings-update-msg');
+              if (hasAppUpdate) {
+                if (vBadge) {
+                  vBadge.style.color = '#fda4af';
+                  vBadge.textContent = '● ' + COMPANION_VERSION + ' → v' + data.remoteVersion;
+                }
+                if (uMsg) {
+                  uMsg.style.display = 'block';
+                  uMsg.style.background = 'rgba(244, 63, 94, 0.16)';
+                  uMsg.style.color = '#fda4af';
+                  uMsg.textContent = currentLang === 'ru'
+                    ? 'Доступна новая версия v' + data.remoteVersion
+                    : 'Update available: v' + data.remoteVersion;
+                }
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
       updateLimits(false);
       setupInterval(currentIntervalMs);
       fetchBackupStatus();
+      if (window.__agyUpdateCheckTimeout) clearTimeout(window.__agyUpdateCheckTimeout);
+      if (window.__agyUpdateCheckInterval) clearInterval(window.__agyUpdateCheckInterval);
+      window.__agyUpdateCheckTimeout = setTimeout(checkCompanionUpdateBackground, 3000);
+      window.__agyUpdateCheckInterval = setInterval(checkCompanionUpdateBackground, 60 * 60 * 1000);
 
       window.__agyLimitsCleanup = () => {
         if (initRetryTimer) clearTimeout(initRetryTimer);
@@ -3392,6 +3567,8 @@ async function injectWidget() {
         if (sbBtn) sbBtn.remove();
         if (tooltipTimer) clearInterval(tooltipTimer);
         if (window.__agyLimitsInterval) clearInterval(window.__agyLimitsInterval);
+        if (window.__agyUpdateCheckTimeout) clearTimeout(window.__agyUpdateCheckTimeout);
+        if (window.__agyUpdateCheckInterval) clearInterval(window.__agyUpdateCheckInterval);
         if (sessionStepInterval) clearInterval(sessionStepInterval);
         if (backupPollInterval) clearInterval(backupPollInterval);
         window.removeEventListener('paste', handleInputPaste, true);
