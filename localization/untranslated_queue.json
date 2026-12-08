@@ -17,5 +17,8 @@
   "358.1k / 512.0k",
   "94.3k",
   "161.6k",
-  "53.2k"
+  "53.2k",
+  "Cannot revert a message that is still being sent",
+  "Context window 7% full",
+  "CDP Inspector"
 ]
