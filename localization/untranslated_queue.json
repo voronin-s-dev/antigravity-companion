@@ -37,12 +37,6 @@
   "Plugin: gsheets",
   "Plugin: supabase",
   "Context window 14% full",
-  "73.3k / 512.0k",
-  "16.8k",
-  "14.2k",
-  "10.9k",
-  "7.2k",
-  "6.5k",
   "S1 10.4%",
   "S2 7.4%",
   "HTTP",
@@ -87,5 +81,11 @@
   "Apply related edits across several files and run cargo check in one call",
   "code",
   "Digital-Systems-Media",
-  "Context window 32% full"
+  "Context window 32% full",
+  "73.3k / 512.0k",
+  "16.8k",
+  "14.2k",
+  "10.9k",
+  "7.2k",
+  "6.5k"
 ]
