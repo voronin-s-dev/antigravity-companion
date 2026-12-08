@@ -26,5 +26,18 @@
   "Context window 10% full",
   "Starting Widget & Engine Engineer",
   "Context window 11% full",
-  "Context window 12% full"
+  "Context window 12% full",
+  "Shortcut Ctrl+Alt+, for Search Settings",
+  "Add shortcut for Search Settings",
+  "Plugin: chrome-devtools-plugin",
+  "document_deliverables",
+  "Produces and verifies spreadsheets (.xlsx), documents (.docx), slide decks (.pptx), and PDFs (.pdf). Use when creating, editing, or filling .xlsx, .docx, .pptx, or .pdf files. Don't use for plain Markdown, source code, JSON/CSV/YAML data files, or interactive HTML widgets.",
+  "Plugin: gcalendar",
+  "Plugin: gdocs",
+  "Plugin: gdrive",
+  "Plugin: gemini-api",
+  "Plugin: gmail",
+  "Plugin: google-antigravity-sdk",
+  "Plugin: gsheets",
+  "Plugin: supabase"
 ]
