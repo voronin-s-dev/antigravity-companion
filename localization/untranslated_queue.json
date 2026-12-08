@@ -1,6 +1,5 @@
 [
   "222 t/s",
-  "Context window 33% full",
   "40.2 t/s",
   "Audit Buffer queue and sync status",
   "Context window 67% full",
@@ -87,5 +86,6 @@
   "6.5k",
   "S1 10.4%",
   "S2 7.4%",
-  "HTTP"
+  "HTTP",
+  "Context window 33% full"
 ]
