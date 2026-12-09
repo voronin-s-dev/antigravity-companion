@@ -63,7 +63,6 @@
   "Use when working with n8n workflows or Agents. Load the official n8n routing protocol and the capability skills required for the task.",
   "n8n-mcp",
   "Context window 70% full",
-  "hydrogen-4",
   "Download and install agyfast-rs v0.1.4",
   "Clean scratch and check agy plugin list",
   "agyfast-rs",
@@ -141,5 +140,6 @@
   "99.8 t/s",
   "Validate migrate_to_c_root.ps1 syntax",
   "105 t/s",
-  "Digital-Systems-Media"
+  "Digital-Systems-Media",
+  "hydrogen-4"
 ]
