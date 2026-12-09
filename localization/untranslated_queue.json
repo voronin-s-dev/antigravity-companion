@@ -127,5 +127,10 @@
   "Sample real transcript structure and errors",
   "Context window 32% full",
   "Re-run distiller tests and verify inbox output",
-  "Re-verify tests, daily focus, and distiller"
+  "Re-verify tests, daily focus, and distiller",
+  "Users",
+  "voron",
+  "backups",
+  "secret",
+  "worker.pid"
 ]
