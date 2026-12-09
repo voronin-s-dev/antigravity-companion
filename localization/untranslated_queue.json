@@ -133,5 +133,6 @@
   "backups",
   "secret",
   "worker.pid",
-  "Parse-check all PowerShell backup and migration scripts"
+  "Parse-check all PowerShell backup and migration scripts",
+  "_backup_tool"
 ]
