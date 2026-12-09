@@ -65,7 +65,6 @@
   "Context window 70% full",
   "hydrogen-4",
   "Context window 29% full",
-  "Cannot revert a message that is still being sent",
   "Download and install agyfast-rs v0.1.4",
   "Clean scratch and check agy plugin list",
   "agyfast-rs",
@@ -116,5 +115,8 @@
   "Context window 18% full",
   "Context window 20% full",
   "Locate installed agentmemory package files",
-  "Context window 22% full"
+  "Context window 22% full",
+  "Cannot revert a message that is still being sent",
+  "Context window 23% full",
+  "Context window 24% full"
 ]
