@@ -62,7 +62,6 @@
   "Use when starting, designing, organizing, finishing, or shipping an n8n workflow. Covers visual layout (sticky notes), descriptions that capture the *why*, node names, validation, testing, folders/projects, and publishing. Triggers on create_workflow_from_code, update_workflow, validate_workflow, publish_workflow, archive_workflow, \"design\", \"lay out\", \"organize\", \"structure\", \"sticky\", \"describe this workflow\", \"ship\", \"deploy\", \"publish\", \"name this workflow\", or any folder/project organization request.",
   "Use when working with n8n workflows or Agents. Load the official n8n routing protocol and the capability skills required for the task.",
   "n8n-mcp",
-  "hide snow",
   "Context window 70% full",
   "hydrogen-4",
   "Context window 29% full",
@@ -112,5 +111,6 @@
   "Lint split site vs Google point draft",
   "not available, opens in your browser",
   "Lint Q4 quarter-end draft 2",
-  "Context window 16% full"
+  "Context window 16% full",
+  "hide snow"
 ]
