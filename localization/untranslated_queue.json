@@ -119,5 +119,6 @@
   "Cannot revert a message that is still being sent",
   "Context window 23% full",
   "Context window 24% full",
-  "Start agentmemory daemon with all tools"
+  "Start agentmemory daemon with all tools",
+  "Context window 27% full"
 ]
