@@ -141,5 +141,6 @@
   "Validate migrate_to_c_root.ps1 syntax",
   "105 t/s",
   "Digital-Systems-Media",
-  "hydrogen-4"
+  "hydrogen-4",
+  "102 t/s"
 ]
