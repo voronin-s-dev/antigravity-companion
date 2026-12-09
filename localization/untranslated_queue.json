@@ -64,7 +64,6 @@
   "n8n-mcp",
   "Context window 70% full",
   "hydrogen-4",
-  "Context window 29% full",
   "Download and install agyfast-rs v0.1.4",
   "Clean scratch and check agy plugin list",
   "agyfast-rs",
@@ -122,5 +121,6 @@
   "Start agentmemory daemon with all tools",
   "Context window 27% full",
   "Register and start AgentMemoryDaemon task",
-  "Context window 28% full"
+  "Context window 28% full",
+  "Context window 29% full"
 ]
