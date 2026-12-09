@@ -132,5 +132,6 @@
   "voron",
   "backups",
   "secret",
-  "worker.pid"
+  "worker.pid",
+  "Parse-check all PowerShell backup and migration scripts"
 ]
