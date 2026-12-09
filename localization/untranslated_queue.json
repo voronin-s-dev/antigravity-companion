@@ -124,5 +124,6 @@
   "Context window 28% full",
   "Context window 29% full",
   "Sync standalone memories to agentmemory daemon",
-  "Sync standalone memories into agentmemory daemon"
+  "Sync standalone memories into agentmemory daemon",
+  "Sample real transcript structure and errors"
 ]
