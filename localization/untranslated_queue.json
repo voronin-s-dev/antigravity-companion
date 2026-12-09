@@ -134,5 +134,8 @@
   "secret",
   "worker.pid",
   "Parse-check all PowerShell backup and migration scripts",
-  "_backup_tool"
+  "_backup_tool",
+  "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
+  "self-improve",
+  "148 t/s"
 ]
