@@ -138,5 +138,7 @@
   "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
   "self-improve",
   "148 t/s",
-  "Validate updated migrate_to_c_root.ps1 syntax"
+  "Validate updated migrate_to_c_root.ps1 syntax",
+  "99.8 t/s",
+  "Validate migrate_to_c_root.ps1 syntax"
 ]
