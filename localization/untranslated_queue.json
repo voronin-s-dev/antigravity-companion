@@ -72,7 +72,6 @@
   "Apply related edits across several files and run cargo check in one call",
   "code",
   "Digital-Systems-Media",
-  "Context window 32% full",
   "73.3k / 512.0k",
   "16.8k",
   "14.2k",
@@ -125,5 +124,6 @@
   "Context window 29% full",
   "Sync standalone memories to agentmemory daemon",
   "Sync standalone memories into agentmemory daemon",
-  "Sample real transcript structure and errors"
+  "Sample real transcript structure and errors",
+  "Context window 32% full"
 ]
