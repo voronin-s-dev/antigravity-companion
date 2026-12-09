@@ -71,7 +71,6 @@
   "Outline these large files and show me the relevant symbols",
   "Apply related edits across several files and run cargo check in one call",
   "code",
-  "Digital-Systems-Media",
   "73.3k / 512.0k",
   "16.8k",
   "14.2k",
@@ -141,5 +140,6 @@
   "Validate updated migrate_to_c_root.ps1 syntax",
   "99.8 t/s",
   "Validate migrate_to_c_root.ps1 syntax",
-  "105 t/s"
+  "105 t/s",
+  "Digital-Systems-Media"
 ]
