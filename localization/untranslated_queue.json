@@ -98,8 +98,6 @@
   "Context window 43% full",
   "Clone kajisho5/ffmpeg-skill",
   "Context window 45% full",
-  "Select Environment (Ctrl+.)",
-  "ffmpeg-skill",
   "64.0 t/s",
   "Context window 15% full",
   "Lint call request draft",
@@ -150,5 +148,7 @@
   "9.3k",
   "8.2k",
   "3.2k",
-  "1.8k"
+  "1.8k",
+  "Select Environment (Ctrl+.)",
+  "ffmpeg-skill"
 ]
