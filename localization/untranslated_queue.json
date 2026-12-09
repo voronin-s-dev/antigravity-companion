@@ -140,5 +140,6 @@
   "148 t/s",
   "Validate updated migrate_to_c_root.ps1 syntax",
   "99.8 t/s",
-  "Validate migrate_to_c_root.ps1 syntax"
+  "Validate migrate_to_c_root.ps1 syntax",
+  "105 t/s"
 ]
