@@ -121,7 +121,6 @@
   "3.2k",
   "1.8k",
   "Select Environment (Ctrl+.)",
-  "ffmpeg-skill",
   "Context window 35% full",
   "Open published complaint on ComplaintsBoard",
   "89.2 t/s",
@@ -171,5 +170,6 @@
   "self-improve",
   "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
   "hydrogen-4",
-  "Digital-Systems-Media"
+  "Digital-Systems-Media",
+  "ffmpeg-skill"
 ]
