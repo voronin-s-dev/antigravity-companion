@@ -122,7 +122,6 @@
   "Context window 9% full",
   "Context window 10% full",
   "Threads-Copilot (Ctrl+.)",
-  "Context window 7% full",
   "Save token to .env and verify API",
   "Context window 11% full",
   "Context window 12% full",
@@ -178,5 +177,6 @@
   "Context window 23% full",
   "Context window 24% full",
   "Context window 26% full",
-  "Supabase Migration Warning Explanation"
+  "Supabase Migration Warning Explanation",
+  "Context window 7% full"
 ]
