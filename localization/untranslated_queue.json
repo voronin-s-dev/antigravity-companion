@@ -119,12 +119,8 @@
   "Select Environment (Ctrl+.)",
   "Context window 35% full",
   "Open published complaint on ComplaintsBoard",
-  "Context window 9% full",
-  "Context window 10% full",
   "Threads-Copilot (Ctrl+.)",
   "Save token to .env and verify API",
-  "Context window 11% full",
-  "Context window 12% full",
   "Context window 14% full",
   "Context window 15% full",
   "Context window 16% full",
@@ -178,5 +174,10 @@
   "Context window 24% full",
   "Context window 26% full",
   "Supabase Migration Warning Explanation",
-  "Context window 7% full"
+  "Context window 7% full",
+  "Context window 9% full",
+  "Context window 10% full",
+  "Context window 11% full",
+  "Context window 12% full",
+  "Summarize memory and CPU of Antigravity and agentmemory processes"
 ]
