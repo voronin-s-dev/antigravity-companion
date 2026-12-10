@@ -177,5 +177,6 @@
   "Cannot revert a message that is still being sent",
   "Context window 23% full",
   "Context window 24% full",
-  "Context window 26% full"
+  "Context window 26% full",
+  "Supabase Migration Warning Explanation"
 ]
