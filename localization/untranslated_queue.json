@@ -162,5 +162,6 @@
   "119.3k",
   "Cannot revert a message that is still being sent",
   "Threads-Copilot (Ctrl+.)",
-  "Context window 7% full"
+  "Context window 7% full",
+  "Save token to .env and verify API"
 ]
