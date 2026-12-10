@@ -123,7 +123,6 @@
   "Open published complaint on ComplaintsBoard",
   "Context window 9% full",
   "Context window 10% full",
-  "Cannot revert a message that is still being sent",
   "Threads-Copilot (Ctrl+.)",
   "Context window 7% full",
   "Save token to .env and verify API",
@@ -177,5 +176,6 @@
   "937.8k",
   "181.8k",
   "119.3k",
-  "HTTP"
+  "HTTP",
+  "Cannot revert a message that is still being sent"
 ]
