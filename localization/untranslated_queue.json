@@ -121,8 +121,6 @@
   "Open published complaint on ComplaintsBoard",
   "Threads-Copilot (Ctrl+.)",
   "Save token to .env and verify API",
-  "Context window 15% full",
-  "Context window 16% full",
   "Context window 18% full",
   "Automate workflows across 10,000+ apps. Run one-off actions or build automations for YouTube, Instagram, Gmail, Facebook Pages, LinkedIn, Slack, Pinterest.",
   "mumo",
@@ -179,5 +177,7 @@
   "Context window 11% full",
   "Context window 12% full",
   "Summarize memory and CPU of Antigravity and agentmemory processes",
-  "Context window 14% full"
+  "Context window 14% full",
+  "Context window 15% full",
+  "Context window 16% full"
 ]
