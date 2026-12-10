@@ -13,7 +13,6 @@
   "94.3k",
   "161.6k",
   "53.2k",
-  "Context window 7% full",
   "CDP Inspector",
   "Widget & Engine Engineer",
   "Starting Widget & Engine Engineer",
@@ -162,5 +161,6 @@
   "181.8k",
   "119.3k",
   "Cannot revert a message that is still being sent",
-  "Threads-Copilot (Ctrl+.)"
+  "Threads-Copilot (Ctrl+.)",
+  "Context window 7% full"
 ]
