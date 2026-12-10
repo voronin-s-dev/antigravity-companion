@@ -21104,6 +21104,18 @@
     {
       "regex": "^Show\\s+(\\d+)\\s+[Ll]ess$",
       "replace": "Свернуть ($1)"
+    },
+    {
+      "regex": "^Waiting for (.+?) timer,\\s*(.+?) left$",
+      "replace": "Ожидание таймера $1, осталось $2"
+    },
+    {
+      "regex": "^Waiting for (.+?) timer$",
+      "replace": "Ожидание таймера $1"
+    },
+    {
+      "regex": "^Waited for (.+?) timer$",
+      "replace": "Таймер $1 завершён"
     }
   ]
 }

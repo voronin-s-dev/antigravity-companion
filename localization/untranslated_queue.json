@@ -83,7 +83,6 @@
   "Lint split site vs Google point draft",
   "not available, opens in your browser",
   "Lint Q4 quarter-end draft 2",
-  "Context window 20% full",
   "Locate installed agentmemory package files",
   "Context window 22% full",
   "Context window 23% full",
@@ -171,5 +170,6 @@
   "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
   "hydrogen-4",
   "Digital-Systems-Media",
-  "ffmpeg-skill"
+  "ffmpeg-skill",
+  "Context window 20% full"
 ]
