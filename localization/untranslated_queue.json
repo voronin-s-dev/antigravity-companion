@@ -16,7 +16,6 @@
   "CDP Inspector",
   "Widget & Engine Engineer",
   "Starting Widget & Engine Engineer",
-  "Context window 11% full",
   "Context window 12% full",
   "Shortcut Ctrl+Alt+, for Search Settings",
   "Add shortcut for Search Settings",
@@ -163,5 +162,6 @@
   "Cannot revert a message that is still being sent",
   "Threads-Copilot (Ctrl+.)",
   "Context window 7% full",
-  "Save token to .env and verify API"
+  "Save token to .env and verify API",
+  "Context window 11% full"
 ]
