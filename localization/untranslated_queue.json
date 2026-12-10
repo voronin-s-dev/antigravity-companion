@@ -102,7 +102,6 @@
   "not available, opens in your browser",
   "Lint Q4 quarter-end draft 2",
   "Context window 16% full",
-  "hide snow",
   "Context window 18% full",
   "Context window 20% full",
   "Locate installed agentmemory package files",
@@ -152,5 +151,6 @@
   "Open published complaint on ComplaintsBoard",
   "89.2 t/s",
   "Context window 9% full",
-  "Context window 10% full"
+  "Context window 10% full",
+  "hide snow"
 ]
