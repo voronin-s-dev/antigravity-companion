@@ -73,10 +73,8 @@
   "14.2k",
   "10.9k",
   "7.2k",
-  "6.5k",
   "S1 10.4%",
   "S2 7.4%",
-  "HTTP",
   "Context window 33% full",
   "Context window 34% full",
   "Context window 36% full",
@@ -152,5 +150,16 @@
   "89.2 t/s",
   "Context window 9% full",
   "Context window 10% full",
-  "hide snow"
+  "hide snow",
+  "48.6k / 512.0k",
+  "12.7k",
+  "6.5k",
+  "HTTP",
+  "745.1k",
+  "68.7k",
+  "38.1k",
+  "30.7k",
+  "937.8k",
+  "181.8k",
+  "119.3k"
 ]
