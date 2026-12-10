@@ -84,8 +84,6 @@
   "not available, opens in your browser",
   "Lint Q4 quarter-end draft 2",
   "Locate installed agentmemory package files",
-  "Context window 23% full",
-  "Context window 24% full",
   "Start agentmemory daemon with all tools",
   "Context window 27% full",
   "Register and start AgentMemoryDaemon task",
@@ -177,5 +175,7 @@
   "181.8k",
   "119.3k",
   "HTTP",
-  "Cannot revert a message that is still being sent"
+  "Cannot revert a message that is still being sent",
+  "Context window 23% full",
+  "Context window 24% full"
 ]
