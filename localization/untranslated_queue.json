@@ -84,7 +84,6 @@
   "not available, opens in your browser",
   "Lint Q4 quarter-end draft 2",
   "Locate installed agentmemory package files",
-  "Context window 22% full",
   "Context window 23% full",
   "Context window 24% full",
   "Start agentmemory daemon with all tools",
@@ -122,7 +121,6 @@
   "Select Environment (Ctrl+.)",
   "Context window 35% full",
   "Open published complaint on ComplaintsBoard",
-  "89.2 t/s",
   "Context window 9% full",
   "Context window 10% full",
   "hide snow",
@@ -171,5 +169,13 @@
   "hydrogen-4",
   "Digital-Systems-Media",
   "ffmpeg-skill",
-  "Context window 20% full"
+  "Context window 20% full",
+  "103.7k / 512.0k",
+  "32.4k",
+  "22.9k",
+  "89.2 t/s",
+  "104.2k / 512.0k",
+  "32.8k",
+  "10.8k",
+  "Context window 22% full"
 ]
