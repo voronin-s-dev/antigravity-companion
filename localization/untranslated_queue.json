@@ -161,5 +161,6 @@
   "937.8k",
   "181.8k",
   "119.3k",
-  "Cannot revert a message that is still being sent"
+  "Cannot revert a message that is still being sent",
+  "Threads-Copilot (Ctrl+.)"
 ]
