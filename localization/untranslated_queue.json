@@ -106,15 +106,11 @@
   "worker.pid",
   "Parse-check all PowerShell backup and migration scripts",
   "_backup_tool",
-  "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
-  "self-improve",
   "148 t/s",
   "Validate updated migrate_to_c_root.ps1 syntax",
   "99.8 t/s",
   "Validate migrate_to_c_root.ps1 syntax",
   "105 t/s",
-  "Digital-Systems-Media",
-  "hydrogen-4",
   "102 t/s",
   "235.8k / 512.0k",
   "104.8k",
@@ -171,5 +167,9 @@
   "abase skills and MCP access for project management, database work, auth, storage, and Postgres best practices.",
   "erpowers",
   "Used for: mcp (MCP)",
-  "Domains: mcp.supabase.com"
+  "Domains: mcp.supabase.com",
+  "self-improve",
+  "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
+  "hydrogen-4",
+  "Digital-Systems-Media"
 ]
