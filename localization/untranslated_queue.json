@@ -104,7 +104,6 @@
   "Context window 20% full",
   "Locate installed agentmemory package files",
   "Context window 22% full",
-  "Cannot revert a message that is still being sent",
   "Context window 23% full",
   "Context window 24% full",
   "Start agentmemory daemon with all tools",
@@ -161,5 +160,6 @@
   "30.7k",
   "937.8k",
   "181.8k",
-  "119.3k"
+  "119.3k",
+  "Cannot revert a message that is still being sent"
 ]
