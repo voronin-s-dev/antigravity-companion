@@ -94,7 +94,6 @@
   "Lint split site vs Google point draft",
   "not available, opens in your browser",
   "Lint Q4 quarter-end draft 2",
-  "Context window 18% full",
   "Context window 20% full",
   "Locate installed agentmemory package files",
   "Context window 22% full",
@@ -163,5 +162,6 @@
   "Context window 12% full",
   "Context window 14% full",
   "Context window 15% full",
-  "Context window 16% full"
+  "Context window 16% full",
+  "Context window 18% full"
 ]
