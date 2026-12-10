@@ -29,7 +29,6 @@
   "Plugin: google-antigravity-sdk",
   "Plugin: gsheets",
   "Plugin: supabase",
-  "Context window 14% full",
   "Automate workflows across 10,000+ apps. Run one-off actions or build automations for YouTube, Instagram, Gmail, Facebook Pages, LinkedIn, Slack, Pinterest.",
   "mumo",
   "Bring Claude, GPT, Muse, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion.",
@@ -163,5 +162,6 @@
   "Context window 7% full",
   "Save token to .env and verify API",
   "Context window 11% full",
-  "Context window 12% full"
+  "Context window 12% full",
+  "Context window 14% full"
 ]
