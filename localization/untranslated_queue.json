@@ -81,7 +81,6 @@
   "HTTP",
   "Context window 33% full",
   "Context window 34% full",
-  "Context window 35% full",
   "Context window 36% full",
   "Context window 37% full",
   "Transcribe remaining short-desc reels",
@@ -150,5 +149,7 @@
   "3.2k",
   "1.8k",
   "Select Environment (Ctrl+.)",
-  "ffmpeg-skill"
+  "ffmpeg-skill",
+  "Context window 35% full",
+  "Open published complaint on ComplaintsBoard"
 ]
