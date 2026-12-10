@@ -19699,7 +19699,8 @@
     "SaveRemoteUserCredential returned no credential metadata.": "Функция SaveRemoteUserCredential не вернула метаданные учетных данных.",
     "your Google AI Studio key": "ваш ключ Google AI Studio",
     "in the same conversation": "в той же беседе",
-    "Emilia": "Эмилия"
+    "Emilia": "Эмилия",
+    "hide snow": "скрыть снег"
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",

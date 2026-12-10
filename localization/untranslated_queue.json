@@ -163,7 +163,6 @@
   "32.8k",
   "10.8k",
   "Context window 22% full",
-  "hide snow",
   "48.6k / 512.0k",
   "12.7k",
   "6.5k",
@@ -177,5 +176,6 @@
   "HTTP",
   "Cannot revert a message that is still being sent",
   "Context window 23% full",
-  "Context window 24% full"
+  "Context window 24% full",
+  "Context window 26% full"
 ]
