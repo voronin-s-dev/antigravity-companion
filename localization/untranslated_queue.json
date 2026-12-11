@@ -113,7 +113,6 @@
   "9.3k",
   "3.2k",
   "1.8k",
-  "Select Environment (Ctrl+.)",
   "Context window 35% full",
   "Open published complaint on ComplaintsBoard",
   "Threads-Copilot (Ctrl+.)",
@@ -186,5 +185,7 @@
   "2.0k",
   "Context window 28% full",
   "Context window 37% full",
-  "Open ComplaintsBoard complaint to check Freewallet reply"
+  "Open ComplaintsBoard complaint to check Freewallet reply",
+  "Select Environment (Ctrl+.)",
+  "202 t/s"
 ]
