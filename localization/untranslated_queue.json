@@ -189,5 +189,6 @@
   "Extract profile headers from output.txt",
   "ffmpeg-skill",
   "Context window 20% full",
-  "Locate Hermes Agent installations"
+  "Locate Hermes Agent installations",
+  "Fast-delete Hermes folders with robocopy and clean PATH"
 ]
