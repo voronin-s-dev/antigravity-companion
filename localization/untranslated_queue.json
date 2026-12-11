@@ -136,8 +136,6 @@
   "erpowers",
   "Used for: mcp (MCP)",
   "Domains: mcp.supabase.com",
-  "self-improve",
-  "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
   "hydrogen-4",
   "Digital-Systems-Media",
   "ffmpeg-skill",
@@ -187,5 +185,7 @@
   "Context window 37% full",
   "Open ComplaintsBoard complaint to check Freewallet reply",
   "Select Environment (Ctrl+.)",
-  "202 t/s"
+  "202 t/s",
+  "self-improve",
+  "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections."
 ]
