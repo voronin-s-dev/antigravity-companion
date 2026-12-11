@@ -137,7 +137,6 @@
   "Used for: mcp (MCP)",
   "Domains: mcp.supabase.com",
   "hydrogen-4",
-  "Digital-Systems-Media",
   "ffmpeg-skill",
   "Context window 20% full",
   "103.7k / 512.0k",
@@ -187,5 +186,7 @@
   "Select Environment (Ctrl+.)",
   "202 t/s",
   "self-improve",
-  "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections."
+  "Two-stage self-learning and self-audit loop for Antigravity. Distills native transcript.jsonl logs into LEARNING_INBOX.md at zero token cost, filters noise critically, and routes real lessons into agentmemory, AGENTS.md, or SKILL.md. Use when running /learn, reviewing LEARNING_INBOX.md, auditing token/KV-cache efficiency, or closing a complex session with corrections.",
+  "Digital-Systems-Media",
+  "Extract profile headers from output.txt"
 ]
