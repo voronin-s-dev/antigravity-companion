@@ -136,7 +136,6 @@
   "erpowers",
   "Used for: mcp (MCP)",
   "Domains: mcp.supabase.com",
-  "hydrogen-4",
   "103.7k / 512.0k",
   "32.4k",
   "22.9k",
@@ -197,5 +196,6 @@
   "13.6k",
   "13.2k",
   "13.1k",
-  "1.7k"
+  "1.7k",
+  "hydrogen-4"
 ]
