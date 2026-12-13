@@ -2,6 +2,7 @@ const { testDictionaryIntegrity } = require('./dictionary_integrity.test.js');
 const { testInjectionCodeExtraction } = require('./syntax_injection.test.js');
 
 async function main() {
+  process.env.AGY_TEST_NO_GUI = '1';
   console.log('--- [Antigravity Companion: Тестирование] ---');
   let hasErrors = false;
 
@@ -85,6 +86,27 @@ async function main() {
     process.stdout.write('8. Проверка супервизора CDP и автозапуска в Windows... ');
     const { runAllSupervisorTests } = require('./supervisor_lifecycle.test.js');
     runAllSupervisorTests();
+    console.log(`✓ УСПЕШНО`);
+  } catch (e) {
+    console.log(`✗ ОШИБКА: ${e.message}`);
+    hasErrors = true;
+  }
+
+  try {
+    process.stdout.write('9. Проверка изоляции побочных эффектов тестов (Side-effect Guard)... ');
+    const fs = require('fs');
+    const path = require('path');
+    const svcSrc = fs.readFileSync(path.join(__dirname, '..', 'backup_manager', 'backup_service.js'), 'utf8');
+    if (!svcSrc.includes("AGY_TEST_NO_GUI === '1'")) {
+      throw new Error('backup_service.js не содержит защиту AGY_TEST_NO_GUI для GUI-вызовов');
+    }
+    for (const f of fs.readdirSync(__dirname)) {
+      if (!f.endsWith('.test.js')) continue;
+      const content = fs.readFileSync(path.join(__dirname, f), 'utf8');
+      if (/\bspawn\s*\(\s*['"](?:notepad|explorer)(?:\.exe)?['"]/i.test(content)) {
+        throw new Error(`${f} напрямую запускает GUI-процесс`);
+      }
+    }
     console.log(`✓ УСПЕШНО`);
   } catch (e) {
     console.log(`✗ ОШИБКА: ${e.message}`);

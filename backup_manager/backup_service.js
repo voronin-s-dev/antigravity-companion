@@ -232,7 +232,7 @@ function runManual() {
  */
 function openFolder(customPath) {
   const resolvedPath = resolveDestinationPath(customPath);
-  if (process.platform !== 'win32') {
+  if (process.platform !== 'win32' || process.env.AGY_TEST_NO_GUI === '1') {
     return { ok: true, path: resolvedPath };
   }
 
@@ -258,7 +258,7 @@ function openFolder(customPath) {
  */
 function openLog() {
   const logPath = getBackupLogPath();
-  if (process.platform !== 'win32') {
+  if (process.platform !== 'win32' || process.env.AGY_TEST_NO_GUI === '1') {
     return { ok: true };
   }
 

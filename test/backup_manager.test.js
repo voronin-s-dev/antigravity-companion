@@ -377,15 +377,27 @@ async function testBackupManager() {
       backup_service.runManual = origRunManual;
     }
 
-    // 6.5 Test POST /api/backup/open-folder
-    const openFolderRes = await requestJson(testPort, '/api/backup/open-folder', 'POST', { path: '' });
-    assert.strictEqual(openFolderRes.status, 200);
-    assert.strictEqual(openFolderRes.body.ok, true);
+    // 6.5 Test POST /api/backup/open-folder (mocked so tests do not spawn Explorer)
+    const origOpenFolder = backup_service.openFolder;
+    backup_service.openFolder = (p) => ({ ok: true, path: p || '' });
+    try {
+      const openFolderRes = await requestJson(testPort, '/api/backup/open-folder', 'POST', { path: '' });
+      assert.strictEqual(openFolderRes.status, 200);
+      assert.strictEqual(openFolderRes.body.ok, true);
+    } finally {
+      backup_service.openFolder = origOpenFolder;
+    }
 
-    // 6.6 Test POST /api/backup/open-log
-    const openLogRes = await requestJson(testPort, '/api/backup/open-log', 'POST');
-    assert.strictEqual(openLogRes.status, 200);
-    assert.strictEqual(openLogRes.body.ok, true);
+    // 6.6 Test POST /api/backup/open-log (mocked so tests do not spawn Notepad)
+    const origOpenLog = backup_service.openLog;
+    backup_service.openLog = () => ({ ok: true });
+    try {
+      const openLogRes = await requestJson(testPort, '/api/backup/open-log', 'POST');
+      assert.strictEqual(openLogRes.status, 200);
+      assert.strictEqual(openLogRes.body.ok, true);
+    } finally {
+      backup_service.openLog = origOpenLog;
+    }
 
     // 6.7 Test GET /api/backup/log
     const logRes = await requestJson(testPort, '/api/backup/log');

@@ -14,6 +14,7 @@
 | `D` | Выводы по данным и состоянию проекта | `ACTIVE_STATE.md`, `git status` | Рассинхрон версий, незафиксированные правки, превышение лимита шагов | Несоответствие между веткой `main` и тегом `v*` |
 | `L` | Локализация динамических токенов, кодировка и ИИ-терминология | `npm test` (`testDynamicTokensLocalization`, правила 6 и 7 `testDictionaryIntegrity`, тест 6 `queue_sync_integrity`) | Английские даты и единицы времени внутри regex-групп, символы `\uFFFD` в словаре, предотвращение расщепления байтовых срезов UTF-8 в стримах (`Buffer.concat`), защита от машинных калек полисемии ИИ (правило 7: Compaction -> Сжатие контекста) | Canvas-тексты и пиксельный WebGL-рендеринг |
 | `H` | Запуск и аргументы хоста Antigravity | `bin/antigravity_companion.js`, `bin/fix_shortcuts.ps1`, `test/supervisor_lifecycle.test.js` | Гарантию флага `--remote-debugging-port=0` через `fix_shortcuts.ps1`, отсутствие `detached: true` для `powershell.exe` в `antigravity_companion.js`, реальное исполнение `.ps1` из Node на Windows (`testWindowsPowerShellSpawnExecution`), авто-восстановление `selfHealUnshimmedHost` и очистку шима (`uninstallShim`) | Пины панели задач Windows с AppUserModelID без `.lnk` (их страхует `selfHealUnshimmedHost` после запуска) и сетевые политики Windows Firewall |
+| `S` | Изоляция побочных эффектов тестов (Side-effect Guard) | `test/run_all.js` (шаг 9), `backup_manager/backup_service.js` (`AGY_TEST_NO_GUI=1`) | Наличие guard-флага `AGY_TEST_NO_GUI` в `backup_service.js`, отсутствие прямого спавна `notepad.exe`/`explorer.exe` в `test/*.test.js` и моки GUI-эндпоинтов в `test/backup_manager.test.js` | Побочные эффекты сторонних утилит внутри дочерних `.ps1` скриптов |
 
 ## Когда направление обязательно
 
@@ -24,7 +25,7 @@
 | Правка словаря и очереди строк | `U` + `L` (`testDictionaryIntegrity`, проверка `\uFFFD`) |
 | Правка regex-шаблонов и движка перевода | `U` + `L` (`testDynamicTokensLocalization`) |
 | Правка сетевых клиентов API перевода | `L` (проверка буферизации `Buffer.concat` для защиты от `\uFFFD`) |
-| Добавление тестов с вызовом шелла или утилит ОС | `U` (обязательный guard `process.platform === 'win32'` для Linux CI) |
+| Добавление тестов с вызовом шелла или утилит ОС | `U` + `S` (обязательный guard `process.platform === 'win32'` и `AGY_TEST_NO_GUI` против спавна GUI) |
 | Правка лаунчеров, скриптов запуска и ярлыков хоста | `H` + `U` (проверка флага `--remote-debugging-port` и AST PowerShell) |
 | Автообновление или перезапуск Antigravity IDE | `H` + `C` (восстановление аргументов ярлыков и CDP-инспекция окна) |
 | Публикация исправления для пользователей | `U` + `R` (обязательное повышение версии в `package.json`, тег `v*`, проверка `releases` на GitHub) |
