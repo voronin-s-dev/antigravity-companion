@@ -19899,7 +19899,12 @@
     "Context window 67% full": "Контекстное окно заполнено на 67%",
     "Audit Buffer queue and sync status": "Аудит очереди буфера и состояния синхронизации",
     "40.2 t/s": "40,2 токен/с",
-    "222 t/s": "222 токен/с"
+    "222 t/s": "222 токен/с",
+    "Open the Usage Monitor panel": "Открыть панель Usage Monitor",
+    "Show token consumption for the current session": "Показать расход токенов за текущую сессию",
+    "Unmute tab": "Включить звук вкладки",
+    "Available on paid plans. Not included with your current plan.": "Доступно на платных тарифах. Не входит в ваш текущий план.",
+    "Paid plan": "Платный тариф"
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",
@@ -21316,6 +21321,38 @@
     {
       "regex": "^Waited for (.+?) timer$",
       "replace": "Таймер $1 завершён"
+    },
+    {
+      "regex": "^(\\d+(?:\\.\\d+)?)%\\s*left$",
+      "replace": "Осталось $1%"
+    },
+    {
+      "regex": "^(\\d+(?:\\.\\d+)?)%\\s*used$",
+      "replace": "Использовано $1%"
+    },
+    {
+      "regex": "^(\\d+(?:\\.\\d+)?)\\s*K\\s+of\\s+(\\d+(?:\\.\\d+)?)\\s*K\\s+tokens$",
+      "replace": "$1 тыс. из $2 тыс. токенов"
+    },
+    {
+      "regex": "^(\\d+(?:\\.\\d+)?)\\s*M\\s+of\\s+(\\d+(?:\\.\\d+)?)\\s*M\\s+tokens$",
+      "replace": "$1 млн из $2 млн токенов"
+    },
+    {
+      "regex": "^(\\d+(?:\\.\\d+)?)\\s*K\\s+of\\s+(\\d+(?:\\.\\d+)?)\\s*M\\s+tokens$",
+      "replace": "$1 тыс. из $2 млн токенов"
+    },
+    {
+      "regex": "^(\\d+(?:\\.\\d+)?)\\s*K\\s+of$",
+      "replace": "$1 тыс. из"
+    },
+    {
+      "regex": "^(\\d+(?:\\.\\d+)?)\\s*M\\s+of$",
+      "replace": "$1 млн из"
+    },
+    {
+      "regex": "^of\\s+(\\d+(?:\\.\\d+)?)\\s*K\\s+tokens$",
+      "replace": "из $1 тыс. токенов"
     }
   ]
 }

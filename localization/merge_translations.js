@@ -130,7 +130,7 @@ function main() {
   // Run quick test
   console.log('[Merge] Валидация словаря...');
   try {
-    execSync('npm test', { stdio: 'inherit', cwd: path.join(__dirname, '..') });
+    execSync(`"${process.execPath}" test/run_all.js`, { stdio: 'inherit', cwd: path.join(__dirname, '..') });
   } catch (err) {
     console.error('\x1b[31m[Merge Error] Тесты словаря провалены! Откат словаря к исходному состоянию...\x1b[0m');
     fs.writeFileSync(dictPath, originalDictContent, 'utf8');
@@ -140,7 +140,7 @@ function main() {
   // Hot reload
   console.log('[Merge] Применение перевода на лету (hot reload)...');
   try {
-    execSync('node localization/inject_translator.js', { stdio: 'inherit', cwd: path.join(__dirname, '..') });
+    execSync(`"${process.execPath}" localization/inject_translator.js`, { stdio: 'inherit', cwd: path.join(__dirname, '..') });
   } catch (err) {
     console.log('\x1b[33m[Merge] Горячее применение пропущено (Antigravity не запущен или недоступен).\x1b[0m');
   }
