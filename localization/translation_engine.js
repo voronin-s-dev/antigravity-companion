@@ -180,6 +180,7 @@
         const bText = (node.textContent || '').trim();
         if (bText === 'Customizations' || bText === 'Customization' || bText === 'Кастомизация') return false;
       }
+      if (node.closest('[data-testid="project-header-machine"]')) return false;
       if (node.matches(IDENTITY_AND_CHAT_EXCLUDED_SELECTORS) || node.closest(IDENTITY_AND_CHAT_EXCLUDED_SELECTORS)) return true;
 
       const sysOverlay = node.closest(OVERLAY_CONTAINER_SELECTORS);
@@ -432,6 +433,7 @@
     const inConversation = !!el.closest('[data-testid="conversation-view"], [data-testid="planner-response-text"], [data-testid="user-message-bubble"], .chat-message, .user-message, .agent-message, [data-testid*="message"]');
     if (el.closest('.select-text, .prose, .markdown') && inConversation) return true;
     // 3. Исключаем карточки и заголовки проектов, имена файлов и веток пользователя, выбор проектов, хлебные крошки и проекты в настройках
+    if (el.closest('[data-testid="project-header-machine"]')) return false;
     if (el.closest('[data-testid="project-header"], [data-project-card], [data-project-label], [data-project-name], [data-testid="project-selector-item"], [data-testid="project-selector-trigger"], [data-testid="breadcrumb-segment"], [data-testid*="project-name"], [data-testid*="project-title"], [data-testid*="workspace-name"], [data-testid*="workspace-title"], [data-testid*="file-tree"], [data-testid*="file-node"], [data-testid*="explorer-item"], [role="region"][aria-label="Explorer"], [role="region"][aria-label="Просмотр файлов"], .monaco-list-row, .flex.items-center.gap-2.h-7:has(button[aria-label*="name" i], button[aria-label*="имя" i], button[aria-label*="проекта" i])')) return true;
     const sNavBtn = el.closest('button[data-testid^="settings-nav-item-"]');
     if (sNavBtn && !STANDARD_SETTINGS_SCREENS.has(sNavBtn.getAttribute('data-testid'))) return true;
