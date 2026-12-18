@@ -20204,7 +20204,18 @@
     "14.3k": "14,3k",
     "30.9k": "30,9k",
     "39.1k": "39,1k",
-    "121.0k / 512.0k": "121,0k / 512,0k"
+    "121.0k / 512.0k": "121,0k / 512,0k",
+    "Expand table": "Развернуть таблицу",
+    "Connect to SSH Host…": "Подключиться к хосту SSH…",
+    "Loading Hosts…": "Загрузка хостов…",
+    "Show Pull Requests": "Показать пулл-реквесты",
+    "Show Worktree": "Показать рабочее дерево",
+    "122 t/s": "122 т/с",
+    "lenovo-yoga-hollow-beacon is offline.": "Устройство lenovo-yoga-hollow-beacon не в сети.",
+    "AI Content Personalization Analysis": "Анализ персонализации контента ИИ",
+    "95.7 t/s": "95,7 т/с",
+    "↓ v1.7.17": "↓ v1.7.17",
+    "Starting 8 subagents": "Запуск 8 субагентов"
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",
