@@ -20215,7 +20215,10 @@
     "AI Content Personalization Analysis": "Анализ персонализации контента ИИ",
     "95.7 t/s": "95,7 т/с",
     "↓ v1.7.17": "↓ v1.7.17",
-    "Starting 8 subagents": "Запуск 8 субагентов"
+    "Starting 8 subagents": "Запуск 8 субагентов",
+    "Configure voice mode and speech dictation preferences.": "Настройте голосовой режим и параметры голосовой диктовки.",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults.": "Настройте расположение интерфейса, поле ввода чата, поведение приложения и значения по умолчанию для рабочего пространства.",
+    "Control what the agent can access and run without asking for approval.": "Управляйте тем, к чему агент может получать доступ и что может запускать без запроса подтверждения."
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",

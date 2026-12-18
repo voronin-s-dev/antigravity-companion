@@ -60,14 +60,12 @@
   "49.8k",
   "16.2k",
   "80.5 t/s",
-  "Configure your interface layout, chat input, application behavior, and workspace defaults.",
-  "Control what the agent can access and run without asking for approval.",
-  "Configure voice mode and speech dictation preferences.",
   "theme",
   "Create, customize, and package UI theme plugins (color palettes, syntax highlighting, and optional Home and Chat wallpapers). Use when the user types /theme or asks to create, make, customize, change, tune, or fix a UI theme, restyle how the app looks, pick custom colors, or add a Home or Chat wallpaper. Don't use for general plugin lifecycle (use plugin) or styling standalone web apps.",
   "(3,023 tokens) 15.1%",
   "Mcp Tools: 3,023 tokens",
   "Models within this group: Gemini Helium, Gemini Hydrogen",
   "Starting Settings Translator Subagent",
-  "Settings Translator Subagent"
+  "Settings Translator Subagent",
+  "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments."
 ]
