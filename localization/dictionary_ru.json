@@ -20218,7 +20218,17 @@
     "Starting 8 subagents": "Запуск 8 субагентов",
     "Configure voice mode and speech dictation preferences.": "Настройте голосовой режим и параметры голосовой диктовки.",
     "Configure your interface layout, chat input, application behavior, and workspace defaults.": "Настройте расположение интерфейса, поле ввода чата, поведение приложения и значения по умолчанию для рабочего пространства.",
-    "Control what the agent can access and run without asking for approval.": "Управляйте тем, к чему агент может получать доступ и что может запускать без запроса подтверждения."
+    "Control what the agent can access and run without asking for approval.": "Управляйте тем, к чему агент может получать доступ и что может запускать без запроса подтверждения.",
+    "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "Настройка удалённого управления, сетевых секретов, переменных среды и параметров среды выполнения для локальных и удалённых сред.",
+    "Enter always submits. This adds a second shortcut.": "Enter всегда отправляет сообщение. Это добавляет второе сочетание клавиш.",
+    "Search Settings": "Поиск настроек",
+    "Search shortcuts": "Поиск сочетаний клавиш",
+    "Search shortcuts...": "Поиск сочетаний клавиш...",
+    "Enter API key": "Введите API-ключ",
+    "Your plan: Google AI Pro · Trial": "Ваш тариф: Google AI Pro · Пробная версия",
+    "Introducing Gemini Helium": "Знакомьтесь: Gemini Helium",
+    "The precursor to Helium for speed and efficiency": "Предшественник Helium для скорости и эффективности",
+    "Models within this group: Gemini Helium, Gemini Hydrogen": "Модели в этой группе: Gemini Helium, Gemini Hydrogen"
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",
@@ -20397,7 +20407,10 @@
     "Dismiss notification": "Закрыть уведомление",
     "Filter by recipient": "Фильтр по получателю",
     "Filter by channel": "Фильтр по каналу",
-    "Replay speed": "Скорость повтора"
+    "Replay speed": "Скорость повтора",
+    "Search shortcuts...": "Поиск сочетаний клавиш...",
+    "Search shortcuts": "Поиск сочетаний клавиш",
+    "Enter API key": "Введите API-ключ"
   },
   "patterns": [
     {
@@ -21667,6 +21680,22 @@
     {
       "regex": "^of\\s+(\\d+(?:\\.\\d+)?)\\s*K\\s+tokens$",
       "replace": "из $1 тыс. токенов"
+    },
+    {
+      "regex": "^Your plan:\\s*(.+)\\s*·\\s*Trial$",
+      "replace": "Ваш тариф: $1 · Пробная версия"
+    },
+    {
+      "regex": "^Your plan:\\s*(.+)$",
+      "replace": "Ваш тариф: $1"
+    },
+    {
+      "regex": "^Shortcut\\s+(.+?)\\s+for\\s+(.+)$",
+      "replace": "Сочетание клавиш $1: $2"
+    },
+    {
+      "regex": "^Models within this group:\\s*(.+)$",
+      "replace": "Модели в этой группе: $1"
     }
   ]
 }

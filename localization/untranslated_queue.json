@@ -25,7 +25,6 @@
   "24.0k",
   "15.9k",
   "176 t/s",
-  "Introducing Gemini Helium",
   "Gemini Helium",
   "Act_Lendecotech_Final",
   "Act_Lendecotech_Final.pdf",
@@ -52,7 +51,6 @@
   "Generate Canadian-style invoice PDF",
   "Regenerate 1-page Canadian-style invoice PDF",
   "Clean up preview PNG",
-  "The precursor to Helium for speed and efficiency",
   "Gemini Carbon",
   "Gemini Neon",
   "170.9k / 512.0k",
@@ -64,10 +62,8 @@
   "Create, customize, and package UI theme plugins (color palettes, syntax highlighting, and optional Home and Chat wallpapers). Use when the user types /theme or asks to create, make, customize, change, tune, or fix a UI theme, restyle how the app looks, pick custom colors, or add a Home or Chat wallpaper. Don't use for general plugin lifecycle (use plugin) or styling standalone web apps.",
   "(3,023 tokens) 15.1%",
   "Mcp Tools: 3,023 tokens",
-  "Models within this group: Gemini Helium, Gemini Hydrogen",
   "Starting Settings Translator Subagent",
   "Settings Translator Subagent",
-  "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.",
   "Starting Full Settings Translator Subagent",
   "Full Settings Translator Subagent"
 ]
