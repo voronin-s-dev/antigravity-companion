@@ -46,5 +46,10 @@
   "153.9k / 512.0k",
   "45.4k",
   "38.5k",
-  "21.5k"
+  "21.5k",
+  "132 t/s",
+  "Gemini Hydrogen (Medium)",
+  "Generate Canadian-style invoice PDF",
+  "Regenerate 1-page Canadian-style invoice PDF",
+  "Clean up preview PNG"
 ]
