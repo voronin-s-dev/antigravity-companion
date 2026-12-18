@@ -17,5 +17,7 @@
   "Lint Google reviews confirmation reply",
   "92.7 t/s",
   "54.8 t/s",
-  "120 t/s"
+  "120 t/s",
+  "Lint reviews timing confirmation draft",
+  "66.7 t/s"
 ]
