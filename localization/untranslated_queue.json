@@ -67,5 +67,7 @@
   "Create, customize, and package UI theme plugins (color palettes, syntax highlighting, and optional Home and Chat wallpapers). Use when the user types /theme or asks to create, make, customize, change, tune, or fix a UI theme, restyle how the app looks, pick custom colors, or add a Home or Chat wallpaper. Don't use for general plugin lifecycle (use plugin) or styling standalone web apps.",
   "(3,023 tokens) 15.1%",
   "Mcp Tools: 3,023 tokens",
-  "Models within this group: Gemini Helium, Gemini Hydrogen"
+  "Models within this group: Gemini Helium, Gemini Hydrogen",
+  "Starting Settings Translator Subagent",
+  "Settings Translator Subagent"
 ]
