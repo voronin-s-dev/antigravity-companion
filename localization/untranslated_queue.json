@@ -65,5 +65,6 @@
   "Starting Settings Translator Subagent",
   "Settings Translator Subagent",
   "Starting Full Settings Translator Subagent",
-  "Full Settings Translator Subagent"
+  "Full Settings Translator Subagent",
+  "Commit translation_engine.js fix"
 ]
