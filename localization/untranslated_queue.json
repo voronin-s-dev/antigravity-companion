@@ -35,5 +35,8 @@
   "Open Invoice_1_Svidzinska.pdf",
   "Generate invoice PDF and preview",
   "Regenerate 1-page invoice PDF",
-  "Lint outgoing invoice message draft"
+  "Lint outgoing invoice message draft",
+  "Invoice_FM-2026-01_Flooring_Masters.pdf",
+  "Close Invoice_FM-2026-01_Flooring_Masters.pdf",
+  "invoices"
 ]
