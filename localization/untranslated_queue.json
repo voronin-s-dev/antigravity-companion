@@ -66,5 +66,6 @@
   "Settings Translator Subagent",
   "Starting Full Settings Translator Subagent",
   "Full Settings Translator Subagent",
-  "Commit translation_engine.js fix"
+  "Commit translation_engine.js fix",
+  "Regenerate invoice PDF without breakdown table"
 ]
