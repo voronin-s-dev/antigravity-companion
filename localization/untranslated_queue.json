@@ -99,5 +99,12 @@
   "182 t/s",
   "168 t/s",
   "142 t/s",
-  "234 t/s"
+  "234 t/s",
+  "117 t/s",
+  "227 t/s",
+  "Exclude .agents/skills in git repos and clean plugins-library",
+  "90.9 t/s",
+  "41.2 t/s",
+  "123 t/s",
+  "147 t/s"
 ]
