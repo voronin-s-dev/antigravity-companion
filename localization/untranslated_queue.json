@@ -81,5 +81,7 @@
   "Package wsp-kingsman-zp-ua as project plugin",
   "Compress top 10 SKILL.md descriptions",
   "Fix YAML quoting and validate 10 SKILL.md files",
-  "239 t/s"
+  "239 t/s",
+  "(5,548 tokens) 27.7%",
+  "Skills: 5,548 tokens"
 ]
