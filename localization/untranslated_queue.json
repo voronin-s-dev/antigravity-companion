@@ -3,5 +3,6 @@
   "33.8 t/s",
   "Regenerate PDF and verify client name",
   "Conversation: Creation of Telegram Posts",
-  "Conversation: Threads Post Queue Upload"
+  "Conversation: Threads Post Queue Upload",
+  "Lint 10 candidate Threads drafts"
 ]
