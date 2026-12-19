@@ -61,5 +61,6 @@
   "Workflows",
   "(22 tokens) 0.1%",
   "1 item in Skills exceeded the customization budget and was excluded from context.",
-  "Exceeded the customization token budget (577 tokens) and was excluded from context."
+  "Exceeded the customization token budget (577 tokens) and was excluded from context.",
+  "Initialize MCP and list tools"
 ]
