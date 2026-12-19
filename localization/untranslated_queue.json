@@ -20,5 +20,6 @@
   "Conversation: Analyzing Threads Advice For Projects",
   "Extract keyframes from Instagram Reel",
   "Transcribe Reel audio via ffmpeg PCM + faster-whisper",
-  "Extract Reel keyframes to ASCII Scratch path"
+  "Extract Reel keyframes to ASCII Scratch path",
+  "Gemini Helium (High)"
 ]
