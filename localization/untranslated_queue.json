@@ -75,5 +75,10 @@
   "(3,056 tokens) 15.3%",
   "Mcp Tools: 3,056 tokens",
   "Inventory all unique skills and project configs",
-  "Estimate token savings by skill tier"
+  "Estimate token savings by skill tier",
+  "Back up skills and configs, check duplicate diffs",
+  "Sort 102 unique skills into Core/Library/Archive",
+  "Package wsp-kingsman-zp-ua as project plugin",
+  "Compress top 10 SKILL.md descriptions",
+  "Fix YAML quoting and validate 10 SKILL.md files"
 ]
