@@ -20,7 +20,6 @@
   "Extract keyframes from Instagram Reel",
   "Transcribe Reel audio via ffmpeg PCM + faster-whisper",
   "Extract Reel keyframes to ASCII Scratch path",
-  "Gemini Helium (High)",
   "276.9k / 512.0k",
   "127.2k",
   "93.0k",
@@ -83,5 +82,8 @@
   "Fix YAML quoting and validate 10 SKILL.md files",
   "239 t/s",
   "(5,548 tokens) 27.7%",
-  "Skills: 5,548 tokens"
+  "Skills: 5,548 tokens",
+  "Gemini Helium (High)",
+  "102.0k / 512.0k",
+  "43.1k"
 ]
