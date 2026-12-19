@@ -27,5 +27,6 @@
   "93.0k",
   "Upgrade yt-dlp via pip",
   "Upgrade FFmpeg to 9.1 via winget",
-  "Upgrade @agentmemory/agentmemory to latest"
+  "Upgrade @agentmemory/agentmemory to latest",
+  "140 t/s"
 ]
