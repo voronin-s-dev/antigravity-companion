@@ -8,7 +8,6 @@
   "Schedule draft CNT-166 in Buffer",
   "Schedule CNT-166, CNT-168, CNT-167",
   "Schedule 7 new Threads posts",
-  "Gemini Helium (Medium)",
   "Banner Background Artist",
   "Social QA Skeptic",
   "Locate generated background images",
@@ -64,5 +63,8 @@
   "Exceeded the customization token budget (577 tokens) and was excluded from context.",
   "Initialize MCP and list tools",
   "WordPress Site MCP Connection Setup",
-  "180 t/s"
+  "180 t/s",
+  "Download page-home.php and CSS files via MCP",
+  "Gemini Helium (Medium)",
+  "Upload updated theme files via MCP"
 ]
