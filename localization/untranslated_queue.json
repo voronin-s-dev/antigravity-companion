@@ -4,5 +4,8 @@
   "Regenerate PDF and verify client name",
   "Conversation: Creation of Telegram Posts",
   "Conversation: Threads Post Queue Upload",
-  "Lint 10 candidate Threads drafts"
+  "Lint 10 candidate Threads drafts",
+  "Schedule draft CNT-166 in Buffer",
+  "Schedule CNT-166, CNT-168, CNT-167",
+  "Schedule 7 new Threads posts"
 ]
