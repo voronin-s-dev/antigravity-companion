@@ -15,7 +15,6 @@
   "Render 10 Telegram V2 banners",
   "Upload 10 posts to Telegram schedule",
   "45,474 lines added, 261 lines removed",
-  "216 t/s",
   "Conversation: Analyzing Threads Advice For Projects",
   "Extract keyframes from Instagram Reel",
   "Transcribe Reel audio via ffmpeg PCM + faster-whisper",
@@ -92,5 +91,10 @@
   "Rules: 2,492 tokens",
   "Conversation: WordPress Skills and SEO Audit",
   "Context window 5% full",
-  "Replace all NTFS junctions with real directories"
+  "Replace all NTFS junctions with real directories",
+  "WordPress Skills and SEO Audit",
+  "216 t/s",
+  "Conversation: WordPress SEO And MCP Skills",
+  "159 t/s",
+  "182 t/s"
 ]
