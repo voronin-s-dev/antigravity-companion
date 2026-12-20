@@ -34,5 +34,6 @@
   "Conversation: Website Connection And Maintenance",
   "Website Connection And Maintenance",
   "drive-unlimited",
-  "Add drive-unlimited MCP server to config"
+  "Add drive-unlimited MCP server to config",
+  "Deploy snow.js and enqueue hook to Astra theme"
 ]
