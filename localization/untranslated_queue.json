@@ -43,5 +43,6 @@
   "Close Skills & Queue Translator Subagent",
   "Slash Commands & Sanitizer Subagent",
   "215 t/s",
-  "Commit sanitize_queue.js filter updates"
+  "Commit sanitize_queue.js filter updates",
+  "Push commits to origin/main"
 ]
