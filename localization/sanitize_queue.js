@@ -24,9 +24,18 @@ const isStrictUiString = (s, dictRef) => {
 
   // Исключить пути, URL и файлы (включая пути внутри скобок или строк)
   if (/^(https?:\/\/|file:\/\/|\/|[A-Za-z]:\\)/i.test(t)) return false;
+  if (/accounts\.google\.com\/|(?:client_id|redirect_uri|code_challenge)=/i.test(t)) return false;
   if (/[A-Za-z]:[/\\]/.test(t)) return false;
   if (/\.(png|jpg|jpeg|gif|svg|webp|ico|css|js|ts|tsx|jsx|json|md|py|sh|ps1|bat|cmd|vbs|exe|dll|yml|yaml|toml|lock|tmp|log)$/i.test(t)) return false;
   if (/^\.[a-z0-9_-]+$/i.test(t)) return false;
+
+  // Исключить метрики скорости, контекста, счётчики токенов и заголовки диалогов
+  if (/^\d+(?:\.\d+)?\s*t\/s$/i.test(t)) return false;
+  if (/^\d+(?:\.\d+)?k\s*\/\s*\d+(?:\.\d+)?k$/i.test(t)) return false;
+  if (/^\d+(?:\.\d+)?k$/i.test(t)) return false;
+  if (/^\([\d,]+\s*tokens?\)\s*\d+(?:\.\d+)?%$/i.test(t)) return false;
+  if (/^(?:Rules|Mcp Tools|Skills|Tools|Context):\s*[\d,.k]+\s*(?:tokens?|%)?$/i.test(t)) return false;
+  if (/^Conversation:\s+/i.test(t)) return false;
 
   // Исключить токены, ключи API и секреты через централизованный Zero-Leak Secret Guard
   const { containsSecret } = require('./secret_guard.js');
