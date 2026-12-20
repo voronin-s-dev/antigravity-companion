@@ -17,17 +17,16 @@
   "(3,223 tokens) 16.1%",
   "Rules: 2,568 tokens",
   "Mcp Tools: 3,223 tokens",
-  "chart-animation",
-  "lower-thirds",
   "(6,584 tokens) 32.9%",
   "(9,642 tokens) 48.2%",
   "Rules: 6,584 tokens",
   "Skills: 9,642 tokens",
-  "215 t/s",
+  "Conversation: Website Connection And Maintenance",
+  "chart-animation",
+  "lower-thirds",
   "Extract .header_section CSS rules",
   "Prepare updated main.css with stronger blur and shadow",
   "WordPress SEO And MCP Skills",
-  "Conversation: Website Connection And Maintenance",
   "Website Connection And Maintenance",
   "drive-unlimited",
   "Add drive-unlimited MCP server to config",
@@ -42,5 +41,6 @@
   "Starting Skills & Queue Translator Subagent",
   "Skills & Queue Translator Subagent",
   "Close Skills & Queue Translator Subagent",
-  "Slash Commands & Sanitizer Subagent"
+  "Slash Commands & Sanitizer Subagent",
+  "215 t/s"
 ]
