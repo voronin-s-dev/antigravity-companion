@@ -37,5 +37,7 @@
   "Add drive-unlimited MCP server to config",
   "Deploy snow.js and enqueue hook to Astra theme",
   "Promote aar skill to Global Core",
-  "Count actual SKILL.md read_file calls across transcripts"
+  "Count actual SKILL.md read_file calls across transcripts",
+  "Promote 9 used skills to Core and fix project gaps",
+  "Finish removing redundant copies and verify tier counts"
 ]
