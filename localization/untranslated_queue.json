@@ -18,11 +18,7 @@
   "Rules: 2,568 tokens",
   "Mcp Tools: 3,223 tokens",
   "chart-animation",
-  "Write, rewrite, or improve persuasive marketing copy (homepage, landing, pricing, product, hero, CTA, headline, tagline) without AI tells. Use when website text needs to convert. For editing existing copy use copy-editing.",
-  "Analyze, compare, trim, verify, and critique audio with earshot (SFX, music, ambience, sync, loudness, realness, A/B mixes, earshot forge/kit). Use before telling the user how any audio sounds.",
   "lower-thirds",
-  "Make animated lower thirds and other broadcast overlays (name straps, corner bugs, subscribe reminders, scripture or song titles) as transparent video files, drawn frame by frame in JavaScript on a canvas and rendered to WebM with alpha for OBS and browsers, or ProRes 4444 for Premiere Pro, DaVinci Resolve and Final Cut. Use when someone wants a lower third, a name title, a chyron, a stream overlay, a corner bug, or any graphic with a transparent background to lay over their own footage or livestream.",
-  "Add b-roll motion graphics to a talking-head video. Transcribes the recording with word timings, decides line by line when the speaker is shown, when a graphic is laid over them and when a full-frame graphic covers them, draws each graphic from what is actually said (numbers, comparisons, steps, key words) in JavaScript on a canvas, and renders the finished MP4 with the original sound, plus the b-roll alone with alpha for an editor. Use when someone has a recording of a person talking to camera (a talking head, a spoken explainer, a course lesson, an ad read, a podcast clip) and wants it more engaging to watch, wants b-roll, or wants motion graphics added to it.",
   "(6,584 tokens) 32.9%",
   "(9,642 tokens) 48.2%",
   "Rules: 6,584 tokens",
@@ -42,9 +38,9 @@
   "Finish removing redundant copies and verify tier counts",
   "Move graphify to library and 7 graphify-out projects",
   "Record /aar entry and check aggregate history",
-  "Anti-slop frontend skill (tasteskill 2.5) for company/product/SaaS/shop sites in HTML/CSS, React, Next.js, Vue, Svelte, Astro, or Tailwind. Use when building, redesigning, or polishing pages that look generic or 'AI-made'.",
-  "Design engineering polish for UI components: hover states, shadows, borders, typography, icons, optical alignment, tabular numbers, border radius, and enter/exit micro-interactions. Triggers: 'make it feel better', 'feels off', UI polish.",
   "Harvest skills and inspect untranslated queue size",
   "Starting Skills & Queue Translator Subagent",
-  "Skills & Queue Translator Subagent"
+  "Skills & Queue Translator Subagent",
+  "Close Skills & Queue Translator Subagent",
+  "Slash Commands & Sanitizer Subagent"
 ]
