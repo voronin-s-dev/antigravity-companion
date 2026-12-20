@@ -41,5 +41,10 @@
   "Promote 9 used skills to Core and fix project gaps",
   "Finish removing redundant copies and verify tier counts",
   "Move graphify to library and 7 graphify-out projects",
-  "Record /aar entry and check aggregate history"
+  "Record /aar entry and check aggregate history",
+  "Anti-slop frontend skill (tasteskill 2.5) for company/product/SaaS/shop sites in HTML/CSS, React, Next.js, Vue, Svelte, Astro, or Tailwind. Use when building, redesigning, or polishing pages that look generic or 'AI-made'.",
+  "Design engineering polish for UI components: hover states, shadows, borders, typography, icons, optical alignment, tabular numbers, border radius, and enter/exit micro-interactions. Triggers: 'make it feel better', 'feels off', UI polish.",
+  "Harvest skills and inspect untranslated queue size",
+  "Starting Skills & Queue Translator Subagent",
+  "Skills & Queue Translator Subagent"
 ]
