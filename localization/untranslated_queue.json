@@ -1,4 +1,9 @@
 [
   "Use enterprise SSO",
-  "Having trouble? Let us know"
+  "Having trouble? Let us know",
+  "Select plan",
+  "Your plans",
+  "Account verification is required for your personal Antigravity plan. Verify your account to continue. Alternatively, select another available plan, or try signing in with a different personal Google account.",
+  "Other plan options",
+  "I have a Gemini Enterprise plan or a Google Cloud project"
 ]
