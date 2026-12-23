@@ -1,5 +1,9 @@
 [
   "v1.6.6",
   "Gemini Hydrogen (High)",
-  "settings.oth.autoCompactEnableLabel"
+  "settings.oth.autoCompactEnableLabel",
+  "Connects agents to AgentMemory using native plugins, connectors or client-specific MCP settings. Use when installing agentmemory into a specific agent, when asked which agents are supported, or when a connect adapter writes the wrong config path.",
+  "Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.",
+  "Identifies the correct store and removes only explicitly confirmed records from agentmemory. Use when the user says \"forget this\", \"delete memory\", \"remove that note\", or wants to scrub specific data for privacy.",
+  "Retrieves past decisions, observations and lessons while keeping source IDs and scope intact. Use when the user asks what was decided, needs evidence from earlier sessions or wants a short recall within a token budget."
 ]
