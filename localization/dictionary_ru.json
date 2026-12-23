@@ -20457,7 +20457,22 @@
     "Prepare updated main.css with stronger blur and shadow": "Подготовить обновлённый main.css с более выраженным размытием и тенью",
     "Extract .header_section CSS rules": "Извлечь CSS-правила для .header_section",
     "lower-thirds": "Нижние трети",
-    "chart-animation": "Анимация диаграмм"
+    "chart-animation": "Анимация диаграмм",
+    "Side panel closed": "Боковая панель закрыта",
+    "[S1] Gemini 4 Hydrogen (High)": "[S1] Gemini 4 Hydrogen (Высокий)",
+    "Transcribe YouTube video audio": "Расшифровать аудио из видео на YouTube",
+    "New Conversation in Separate Cloud Environment": "Новый диалог в отдельной облачной среде",
+    "Lint reply draft for button text change": "Проверить черновик ответа на соответствие изменениям текста кнопки",
+    "Validate PS1 syntax, commit and push to GitHub": "Проверить синтаксис PS1, сделать коммит и отправить в GitHub",
+    "Commit and push verified hygiene pack fixes to GitHub": "Сделать коммит и отправить проверенные исправления пакета гигиены в GitHub",
+    "Create, read, edit, and manipulate Word documents (.docx, .dotx): formatting, tables, images, tracked changes, comments, reports, memos, templates. Do not use for PDFs, spreadsheets, or Google Docs.": "Создание, чтение, редактирование и обработка документов Word (.docx, .dotx): форматирование, таблицы, изображения, отслеживаемые изменения, комментарии, отчеты, служебные записки, шаблоны. Не использовать для PDF, электронных таблиц и Google Документов.",
+    "I have a Gemini Enterprise plan or a Google Cloud project": "У меня есть тариф Gemini Enterprise или проект Google Cloud",
+    "Other plan options": "Другие варианты тарифов",
+    "Account verification is required for your personal Antigravity plan. Verify your account to continue. Alternatively, select another available plan, or try signing in with a different personal Google account.": "Для вашего личного тарифа Antigravity требуется подтверждение учетной записи. Подтвердите учетную запись, чтобы продолжить. Либо выберите другой доступный тариф или попробуйте войти с помощью другого личного аккаунта Google.",
+    "Your plans": "Ваши тарифы",
+    "Select plan": "Выбрать тариф",
+    "Having trouble? Let us know": "Возникли проблемы? Сообщите нам",
+    "Use enterprise SSO": "Использовать корпоративный SSO"
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",
