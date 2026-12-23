@@ -10,5 +10,6 @@
   "Commit and push verified hygiene pack fixes to GitHub",
   "Validate PS1 syntax, commit and push to GitHub",
   "Lint reply draft for button text change",
-  "New Conversation in Separate Cloud Environment"
+  "New Conversation in Separate Cloud Environment",
+  "Transcribe YouTube video audio"
 ]
