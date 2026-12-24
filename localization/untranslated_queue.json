@@ -7,5 +7,6 @@
   "Disable localization and queue sync by default via config flags",
   "Commit optional localization mode changes",
   "Commit optional localization mode changes (git add bin/antigravity_companion.js bin/compan…)",
-  "Push main to origin/main"
+  "Push main to origin/main",
+  "Trigger WAL keep-alive workflow test run"
 ]
