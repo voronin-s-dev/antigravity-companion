@@ -7,12 +7,17 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_CONFIG = {
+  localization: {
+    enabled: false, // false: Antigravity now includes native Russian i18n
+    collectUntranslated: false // false: disable runtime capture & queue auto-sync
+  },
   limits: {
+    enabled: true, // 'auto' (skip if usage-monitor plugin installed) | true | false
     placement: 'sidebar', // 'sidebar' | 'floating'
     tint: 'native', // 'native' | 'graphite' | 'blue' | 'emerald' | 'purple' | 'amber' | hex (#rrggbb)
     pillItems: ['gemini_5h', 'gemini_weekly', 'claude_5h', 'claude_weekly'],
     scale: 'compact', // mini / compact
-    intervalMs: 300000,
+    intervalMs: 15000,
     sound5h: true,
     soundWeekly: true,
     sound5hCustom: null,
@@ -56,6 +61,7 @@ function loadConfig() {
       const raw = fs.readFileSync(file, 'utf8');
       const parsed = JSON.parse(raw);
       return {
+        localization: { ...DEFAULT_CONFIG.localization, ...(parsed.localization || {}) },
         limits: { ...DEFAULT_CONFIG.limits, ...(parsed.limits || {}) },
         backup: { ...DEFAULT_CONFIG.backup, ...(parsed.backup || {}) }
       };
@@ -69,10 +75,12 @@ function loadConfig() {
 function saveConfig(newConfig = {}) {
   const file = getConfigPath();
   const current = loadConfig();
+  let localizationUpdate = {};
   let limitsUpdate = {};
   let backupUpdate = {};
 
-  if (newConfig.limits !== undefined || newConfig.backup !== undefined) {
+  if (newConfig.localization !== undefined || newConfig.limits !== undefined || newConfig.backup !== undefined) {
+    localizationUpdate = newConfig.localization || {};
     limitsUpdate = newConfig.limits || {};
     backupUpdate = newConfig.backup || {};
   } else {
@@ -81,6 +89,10 @@ function saveConfig(newConfig = {}) {
   }
 
   const merged = {
+    localization: {
+      ...current.localization,
+      ...localizationUpdate
+    },
     limits: {
       ...current.limits,
       ...limitsUpdate

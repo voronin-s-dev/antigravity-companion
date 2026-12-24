@@ -471,6 +471,15 @@ const MIN_OTA_CHECK_INTERVAL_MS = 15 * 1000; // Минимум 15 секунд �
  */
 async function runSilentOtaCheck(logger) {
   if (isSyncInProgress) return false;
+  try {
+    const { loadConfig } = require('../config/companion_config.js');
+    const cfg = loadConfig();
+    if (cfg?.localization?.enabled !== true && cfg?.localization?.collectUntranslated !== true) {
+      return false;
+    }
+  } catch (e) {
+    return false;
+  }
   const now = Date.now();
   if (now - lastOtaCheckTime < MIN_OTA_CHECK_INTERVAL_MS) return false;
   lastOtaCheckTime = now;

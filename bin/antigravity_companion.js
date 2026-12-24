@@ -213,6 +213,26 @@ function isUsageMonitorInstalled() {
   return fs.existsSync(path.join(home, '.gemini', 'config', 'plugins', 'usage-monitor', 'plugin.json'));
 }
 
+function shouldInjectTranslator() {
+  try {
+    const { loadConfig } = require('../config/companion_config.js');
+    const cfg = loadConfig();
+    return cfg?.localization?.enabled === true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function shouldRunLocalizationOta() {
+  try {
+    const { loadConfig } = require('../config/companion_config.js');
+    const cfg = loadConfig();
+    return cfg?.localization?.enabled === true || cfg?.localization?.collectUntranslated === true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function shouldInjectLimitsWidget() {
   try {
     const { loadConfig } = require('../config/companion_config.js');
@@ -236,9 +256,10 @@ async function ensureInjected() {
 
     const state = (await cdpEvaluate(currentWs, checkExpr)) || {};
 
+    const wantTranslator = shouldInjectTranslator();
     const wantWidget = shouldInjectLimitsWidget();
 
-    if (!state.hasTranslator) {
+    if (wantTranslator && !state.hasTranslator) {
       logSync('[Companion] Внедрение русификатора UI...');
       try { delete require.cache[require.resolve('../localization/inject_translator.js')]; } catch (e) {}
       const { injectTranslator: freshInjectTranslator } = require('../localization/inject_translator.js');
@@ -252,10 +273,11 @@ async function ensureInjected() {
       await freshInjectWidget();
     }
 
-    if (state.hasTranslator && (!wantWidget || state.hasWidget)) {
+    if ((!wantTranslator || state.hasTranslator) && (!wantWidget || state.hasWidget)) {
       if (!lastHealthStateOk) {
+        const translatorStatus = wantTranslator ? 'Русификатор [OK]' : 'Русификатор [откл.]';
         const widgetStatus = wantWidget ? 'Виджет лимитов [OK]' : 'Виджет лимитов [пропущен: активен usage-monitor]';
-        logSync(`[Companion] Компоненты активны: Русификатор [OK], ${widgetStatus}.`);
+        logSync(`[Companion] Компоненты активны: ${translatorStatus}, ${widgetStatus}.`);
         lastHealthStateOk = true;
       }
     } else {
@@ -263,7 +285,9 @@ async function ensureInjected() {
     }
 
     // Ensure secondary windows, webviews, and plugin iframes (e.g., Swarm Board) are also translated
-    await ensureSecondaryTargetsTranslated();
+    if (wantTranslator) {
+      await ensureSecondaryTargetsTranslated();
+    }
   } catch (err) {
     logSync(`[Companion] Ошибка проверки внедрения: ${err.message}`);
     resetConnection();
@@ -536,12 +560,16 @@ tryConnect();
 // OTA (Over-The-Air) Silent Background Auto-Updater & Queue Sync
 const { runSilentOtaCheck } = require('./updater.js');
 setTimeout(() => {
-  runSilentOtaCheck(logSync).catch(() => {});
+  if (shouldRunLocalizationOta()) {
+    runSilentOtaCheck(logSync).catch(() => {});
+  }
 }, 10000);
 setInterval(() => {
-  runSilentOtaCheck(logSync).catch(() => {});
+  if (shouldRunLocalizationOta()) {
+    runSilentOtaCheck(logSync).catch(() => {});
+  }
 }, 1800000);
 
-logSync('[Antigravity Companion Service v2.0] Реактивный супервизор и двусторонняя OTA-синхронизация активны.');
+logSync('[Antigravity Companion Service v2.0] Реактивный супервизор активен (режим перевода: ' + (shouldInjectTranslator() ? 'вкл.' : 'откл.') + ').');
 
 module.exports = { tryConnect, ensureInjected, checkAndInject: tryConnect };

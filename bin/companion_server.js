@@ -165,6 +165,12 @@ function createRequestHandler(options = {}) {
 
     // Collect Untranslated Strings from Runtime
     if (url === '/api/collect-untranslated' && req.method === 'POST') {
+      const conf = loadConfig();
+      if (conf?.localization?.collectUntranslated !== true) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, added: 0, disabled: true }));
+        return;
+      }
       let body = '';
       req.on('data', chunk => {
         body += chunk;
@@ -256,9 +262,12 @@ function createRequestHandler(options = {}) {
     // Hot Reload
     if (url === '/api/reload' && req.method === 'POST') {
       try {
-        const { injectTranslator } = require('../localization/inject_translator.js');
+        const conf = loadConfig();
         const { injectWidget } = require('../limits_widget/inject_panel.js');
-        await injectTranslator();
+        if (conf?.localization?.enabled === true) {
+          const { injectTranslator } = require('../localization/inject_translator.js');
+          await injectTranslator();
+        }
         await injectWidget();
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ ok: true, message: 'UI Antigravity успешно перезагружен на лету!' }));
