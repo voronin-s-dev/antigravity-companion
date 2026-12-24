@@ -20472,7 +20472,14 @@
     "Your plans": "Ваши тарифы",
     "Select plan": "Выбрать тариф",
     "Having trouble? Let us know": "Возникли проблемы? Сообщите нам",
-    "Use enterprise SSO": "Использовать корпоративный SSO"
+    "Use enterprise SSO": "Использовать корпоративный SSO",
+    "Retrieves past decisions, observations and lessons while keeping source IDs and scope intact. Use when the user asks what was decided, needs evidence from earlier sessions or wants a short recall within a token budget.": "Извлекает прошлые решения, наблюдения и выводы, сохраняя исходные ID и область видимости. Используйте, когда пользователь спрашивает о принятых решениях, ищет сведения из прошлых сессий или хочет кратко вспомнить контекст в рамках лимита токенов.",
+    "Identifies the correct store and removes only explicitly confirmed records from agentmemory. Use when the user says \"forget this\", \"delete memory\", \"remove that note\", or wants to scrub specific data for privacy.": "Определяет нужное хранилище и удаляет из agentmemory только явно подтверждённые записи. Используйте, когда пользователь говорит «забудь это», «удали память», «убери эту заметку» или хочет очистить определённые данные из соображений конфиденциальности.",
+    "Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. Skip ordinary how-to questions that need no new capability.": "Помогает находить и устанавливать навыки агентов. Используйте, когда пользователь просит найти или установить навык либо уточняет, существует ли навык для конкретной задачи. Пропускайте обычные справочные вопросы, не требующие подключения новых возможностей.",
+    "Connects agents to AgentMemory using native plugins, connectors or client-specific MCP settings. Use when installing agentmemory into a specific agent, when asked which agents are supported, or when a connect adapter writes the wrong config path.": "Подключает агентов к AgentMemory с помощью нативных плагинов, коннекторов или специфичных для клиента настроек MCP. Используйте при интеграции agentmemory в конкретного агента, при запросе о поддерживаемых агентах или если адаптер подключения записывает неверный путь конфигурации.",
+    "settings.oth.autoCompactEnableLabel": "settings.oth.autoCompactEnableLabel",
+    "Gemini Hydrogen (High)": "Gemini Hydrogen (Высокий)",
+    "v1.6.6": "v1.6.6"
   },
   "attributes": {
     "Search conversations...": "Поиск диалогов...",
