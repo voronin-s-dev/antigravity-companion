@@ -1,12 +1,1 @@
-[
-  "Resuming Paused Supabase Projects",
-  "antigravity.google/i18n",
-  "Use this skill when building retrieval-augmented generation (RAG) with the Gemini API: generating and searching embeddings, choosing a vector database, or using the managed File Search tool. Covers gemini-embedding-2, gemini-embedding-001, chunking, similarity search, File Search stores, metadata filters, and citations in Python and TypeScript.",
-  "gslides",
-  "Read, create, and edit Google Slides presentations. Use when creating presentations, when the user shares a slides.google.com URL, asks to summarize or extract content from a deck, wants slides drafted or updated, or wants a presentation exported. Don't use for Google Docs, Sheets, or Drive file management.",
-  "Disable localization and queue sync by default via config flags",
-  "Commit optional localization mode changes",
-  "Commit optional localization mode changes (git add bin/antigravity_companion.js bin/compan…)",
-  "Push main to origin/main",
-  "Trigger WAL keep-alive workflow test run"
-]
+[]
