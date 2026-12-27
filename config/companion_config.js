@@ -8,7 +8,7 @@ const path = require('path');
 
 const DEFAULT_CONFIG = {
   localization: {
-    enabled: false, // false: Antigravity now includes native Russian i18n
+    enabled: true, // true: supplemental translation for strings missed by native Antigravity i18n
     collectUntranslated: false // false: disable runtime capture & queue auto-sync
   },
   limits: {
